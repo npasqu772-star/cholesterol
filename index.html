@@ -266,10 +266,11 @@ textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;border-radi
 
 <!-- MENUS -->
 <section id="v-menus" hidden>
- <div class="head"><h1>Mes menus</h1><p class="mute" style="margin-top:6px">Midi et soir pour une personne. En semaine, tu cuisines le soir pour deux : la 2e portion, c'est ton déjeuner du lendemain.</p></div>
+ <div class="head"><h1>Mes menus</h1><p class="mute" style="margin-top:6px">Midi et soir pour une personne. En semaine, tu cuisines le soir pour deux : la 2e portion, c'est ton déjeuner du lendemain. Chaque repas : des légumes, une protéine, un féculent complet et un dessert (fruit ou laitage).</p></div>
  <div class="seg" id="wsel" style="margin-bottom:10px"><button data-w="A">Semaine A</button><button data-w="B">Semaine B</button></div>
  <div class="seg" id="msel" style="margin-bottom:14px"><button data-m="repas" class="on">Repas</button><button data-m="courses">Liste de courses</button></div>
  <div id="mrepas">
+  <div class="card" id="bal" style="padding:14px 16px"></div>
   <div class="card" style="padding:10px"><div class="days" id="days"></div></div>
   <div id="dayMeals"></div>
  </div>
@@ -455,7 +456,10 @@ const ING={
  fblanc:["Fromage blanc 0 % (500 g)","Frais","pot","pots"],
  yaourt:["Yaourts nature (pack de 4)","Frais","pack","packs"],
  houmous:["Houmous (200 g)","Frais","pot","pots"],
- fruits:["Fruits de saison (pommes, clémentines, poires…)","Fruits & légumes","fruit","fruits"],
+ pommes:["Pommes","Fruits & légumes","pomme","pommes"],
+ clem:["Clémentines (filet 1 kg)","Fruits & légumes","filet","filets"],
+ bananes:["Bananes","Fruits & légumes","banane","bananes"],
+ compote:["Compotes sans sucres ajoutés (pack de 4)","Frais","pack","packs"],
  citron:["Citrons","Fruits & légumes","citron","citrons"],
  oignon:["Oignons","Fruits & légumes","oignon","oignons"],
  tomcerise:["Tomates cerises (250 g)","Fruits & légumes","barquette","barquettes"],
@@ -514,9 +518,9 @@ A:[
   s:{t:"Curry de pois chiches et courgettes",time:"20 min",por:2,tags:"l",ing:[["poischiches",1],["courgettes",2],["tomconc",1],["oignon",1],["yaourt",.25],["riz",.14]],st:["Oignon dans 1 c. à soupe d'huile d'olive, 1 c. à café de curry, gingembre, ail","Ajouter 2 courgettes en dés, 5 min, puis tomates et pois chiches égouttés, 10 min","Hors du feu : 1 yaourt nature","Avec 140 g de riz complet"],tip:"Sans lait de coco : le yaourt donne l'onctueux. La 2e portion, c'est ton déjeuner de lundi."}}],
 B:[
  {m:{rest:["A",6,"s"]},
-  s:{t:"Poulet tandoori et patates douces rôties",time:"35 min",por:2,tags:"",ing:[["poulet",2],["patate",2],["yaourt",.5],["citron",.5]],st:["Mariner le poulet en morceaux dans 1 yaourt + 1 c. à soupe d'épices tandoori + citron (10 min suffisent)","Patates douces en cubes + 1 c. à soupe d'huile d'olive : 15 min à 200 °C","Ajouter le poulet sur la plaque, encore 20 min","Sauce : 1 yaourt, citron, menthe ou coriandre"]}},
+  s:{t:"Poulet tandoori et patates douces rôties",time:"35 min",por:2,tags:"",ing:[["poulet",2],["patate",2],["hvert",.3],["yaourt",.5],["citron",.5]],st:["Mariner le poulet en morceaux dans 1 yaourt + 1 c. à soupe d'épices tandoori + citron (10 min suffisent)","Patates douces en cubes + 1 c. à soupe d'huile d'olive : 15 min à 200 °C","Ajouter le poulet sur la plaque, encore 20 min","Haricots verts à la vapeur","Sauce : 1 yaourt, citron, menthe ou coriandre"]}},
  {m:{rest:[0,"s"]},
-  s:{t:"Dal de lentilles corail",time:"25 min",por:2,tags:"l",ing:[["corail",.3],["tomconc",1],["oignon",1],["riz",.14],["yaourt",.25]],st:["Oignon dans 1 c. à soupe d'huile d'olive, curry, cumin, gingembre","Ajouter 150 g de lentilles corail rincées, les tomates et 40 cl d'eau","Cuire 20 min en remuant : ça devient crémeux tout seul","Avec 140 g de riz complet et 1 yaourt nature"],tip:"Le plat indien qui a le goût d'un curry crémeux, sans lait de coco."}},
+  s:{t:"Dal de lentilles corail",time:"25 min",por:2,tags:"l",ing:[["corail",.3],["courgettes",1],["tomconc",1],["oignon",1],["riz",.14],["yaourt",.25]],st:["Oignon et 1 courgette en dés dans 1 c. à soupe d'huile d'olive, curry, cumin, gingembre","Ajouter 150 g de lentilles corail rincées, les tomates et 40 cl d'eau","Cuire 20 min en remuant : ça devient crémeux tout seul","Avec 140 g de riz complet et 1 yaourt nature"],tip:"Le plat indien qui a le goût d'un curry crémeux, sans lait de coco."}},
  {m:{rest:[1,"s"]},
   s:{t:"Saumon sauce vierge et écrasé de pommes de terre",time:"25 min",por:2,tags:"f",ing:[["saumon",2],["pdt",.5],["tomcerise",.5],["citron",.5],["hvert",.5]],st:["Pommes de terre à l'eau 15 min, écraser à la fourchette avec 1 c. à soupe d'huile d'olive, sel, poivre","Sauce vierge : tomates cerises en dés, huile d'olive, citron, basilic","Saumon au four 12 min à 200 °C","Haricots verts à la vapeur"]}},
  {m:{rest:[2,"s"]},
@@ -527,7 +531,8 @@ B:[
   s:{t:"Repas plaisir",plaisir:1,tags:"p",ing:[],st:[],tip:"Resto, livraison ou dîner chez des amis : profite ! L'onglet Conseils › Resto t'aide à bien choisir."}},
  {m:{t:"Shakshuka (œufs à la tomate épicée)",time:"20 min",tags:"e",ing:[["oeufs",.34],["tomconc",1],["poivrons",.3],["oignon",.5],["pain",.15]],st:["Oignon et poivrons dans un filet d'huile d'olive, cumin, paprika","Ajouter les tomates, 8 min","Creuser 2 puits, y casser 2 œufs, couvrir 5 min","Avec du pain complet pour saucer"]},
   s:{t:"Couscous de légumes et pois chiches",time:"25 min",por:2,tags:"l",ing:[["poischiches",1],["legcous",.5],["semoule",.3],["oignon",1]],st:["Oignon dans 1 c. à soupe d'huile d'olive, 1 c. à soupe de ras el hanout","Ajouter les légumes pour couscous, les pois chiches et 50 cl de bouillon : 15 min","Semoule complète (150 g) : autant d'eau bouillante, couvrir 5 min, égrainer","Un peu de harissa si tu aimes"],tip:"La 2e portion, c'est ton déjeuner de lundi."}}]};
-const EXTRA=[["fruits",14],["noix",1]];
+const EXTRA=[["pommes",3],["clem",.5],["bananes",2],["yaourt",.75],["compote",.75],["noix",1]];
+const DESS={m:["Une pomme","2 clémentines","Une banane","Une pomme","2 clémentines","Une banane","Une pomme"],s:["Un yaourt nature (une cuillère de miel si tu veux)","Une compote sans sucres ajoutés","Un yaourt nature et quelques noix","Une compote sans sucres ajoutés","Un yaourt nature","","Une compote sans sucres ajoutés"]};
 const DAYN=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
 const TAGB={f:["b","Poisson"],l:["g","Légumineuses"],r:["r","Viande rouge"],e:["a","Œufs"],p:["n","Plaisir"]};
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)}
@@ -545,14 +550,17 @@ function mealCard(w,di,slot){const x=meal(w,di,slot),lbl=slot==="m"?"Midi":"Soir
  const tags=(x.tags||"").split("").filter(t=>TAGB[t]&&t!=="p").map(t=>`<span class="badge ${TAGB[t][0]}">${TAGB[t][1]}</span>`).join("");
  if(x.plaisir)return `<div class="card meal"><div class="top"><span class="lbl">${lbl}</span><span class="badge n">Plaisir</span></div><div class="t">Repas plaisir</div><p class="note">${x.tip}</p></div>`;
  const head=`<div class="top"><span class="lbl">${lbl}</span><span class="small mute" style="font-weight:700">${x.isRest?"déjà prêt":x.time}</span></div><div class="t">${x.isRest?"Restes : ":""}${x.t}</div><div class="tags">${x.isRest?`<span class="badge n">${x.cross?"Préparé dimanche soir":"Préparé hier soir"}</span>`:""}${x.por>1?`<span class="badge n">2 portions : demain midi</span>`:""}${tags}</div>`;
- if(x.isRest)return `<div class="card meal">${head}<p class="note">${x.cross?"La 2e portion cuisinée dimanche soir. Pas cuisiné dimanche ? Prends une idée « Zéro cuisson » dans Conseils.":"La 2e portion du dîner d'hier, à emporter en boîte. Un fruit en dessert."}</p></div>`;
- return `<div class="card meal">${head}${x.tip?`<p class="note">${x.tip}</p>`:""}<details class="r" style="border:0;margin-top:4px"><summary>Ingrédients et étapes<span class="chev">›</span></summary><div class="body"><ul class="ing">${x.ing.map(([k,q])=>`<li>${ingLine(k,q)}</li>`).join("")}</ul><ol class="st">${x.st.map(s=>`<li>${s}</li>`).join("")}</ol></div></details></div>`}
+ const ds=DESS[slot][di],dl=ds?`<p class="small" style="margin-top:10px"><b>Dessert :</b> ${ds}</p>`:"";
+ if(x.isRest)return `<div class="card meal">${head}<p class="note">${x.cross?"La 2e portion cuisinée dimanche soir. Pas cuisiné dimanche ? Prends une idée « Zéro cuisson » dans Conseils.":"La 2e portion du dîner d'hier, à emporter en boîte."}</p>${dl}</div>`;
+ return `<div class="card meal">${head}${x.tip?`<p class="note">${x.tip}</p>`:""}<details class="r" style="border:0;margin-top:4px"><summary>Ingrédients et étapes<span class="chev">›</span></summary><div class="body"><ul class="ing">${x.ing.map(([k,q])=>`<li>${ingLine(k,q)}</li>`).join("")}</ul><ol class="st">${x.st.map(s=>`<li>${s}</li>`).join("")}</ol></div></details>${dl}</div>`}
 function renderMenus(){const w=curW();
  $$("#wsel button").forEach(b=>b.classList.toggle("on",b.dataset.w===w));
  $$("#msel button").forEach(b=>b.classList.toggle("on",b.dataset.m===mView));
  $("#mrepas").hidden=mView!=="repas";$("#mcourses").hidden=mView!=="courses";
  const td=dow(new Date());
  $("#days").innerHTML=DAYN.map((d,i)=>`<button data-d="${i}" class="${i===mDay?"on":""}${i===td?" today":""}">${d.slice(0,3)}<small>${i===td?"auj.":"&nbsp;"}</small></button>`).join("");
+ const c={f:0,l:0,r:0};for(let i=0;i<7;i++)for(const sl of["m","s"]){const x=meal(w,i,sl);(x.tags||"").split("").forEach(t=>{if(t in c)c[t]++})}
+ $("#bal").innerHTML=`<div class="row between"><b>L'équilibre de la semaine ${w}</b></div><div class="tags" style="margin-top:8px"><span class="badge b">Poisson : ${c.f} repas</span><span class="badge g">Légumineuses : ${c.l} repas</span><span class="badge r">Viande rouge : ${c.r} repas</span><span class="badge n">Légumes à chaque repas</span><span class="badge n">1 repas plaisir</span></div>`;
  $("#dayMeals").innerHTML=mealCard(w,mDay,"m")+mealCard(w,mDay,"s");
  renderCourses()}
 function shopping(w){const tot={};W[w].forEach(dd=>["m","s"].forEach(sl=>{const x=dd[sl];if(x.rest||!x.ing)return;x.ing.forEach(([k,q])=>tot[k]=(tot[k]||0)+q)}));EXTRA.forEach(([k,q])=>tot[k]=(tot[k]||0)+q);return tot}
