@@ -13,28 +13,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: un coach sympa, jamais moralisateur — on encourage, on propose, on ne gronde pas
-   IDEA: une carte de fidélité qu'on tamponne chaque jour, avec un potager qui pousse
-   PICTURE: l'anneau du jour + la frise de la semaine, puis des tuiles à toucher
-   COLOUR/TYPE: vert sapin + menthe, corail pour l'énergie, soleil pour les séries ; Nunito arrondie
-   LAYOUT: barre d'onglets en bas sur téléphone, barre latérale sur grand écran */
+/* VOICE: un coach-nutritionniste sympa : on propose, on encourage, on ne gronde pas
+   IDEA: le carnet du jour qu'on coche + le menu de la semaine aimanté sur le frigo
+   PICTURE: l'anneau du jour et ses tuiles ; le menu jour par jour et sa liste de courses
+   COLOUR/TYPE: vert sapin + menthe, corail, soleil ; Nunito arrondie
+   LAYOUT: onglets en bas sur téléphone (iPhone 15 : 393 px), barre latérale sur grand écran */
 :root{color-scheme:light dark;
---bg:light-dark(#fbfaf6,#111714);--card:light-dark(#ffffff,#1a221d);--card2:light-dark(#f3f5ef,#212b25);
---ink:light-dark(#18261e,#edf3ee);--mute:light-dark(#66756b,#9badA1);--line:light-dark(#e6e9e1,#2b362f);
---pri:light-dark(#1f6b4a,#74d6a2);--priInk:light-dark(#ffffff,#0f1a14);--priSoft:light-dark(#e3f3e9,#1e3a2b);
---coral:light-dark(#e8603f,#ff8c6e);--coralSoft:light-dark(#fde9e2,#3a2219);
---sun:light-dark(#d99a00,#ffcc4d);--sunSoft:light-dark(#fff3cf,#382d10);
---shadow:light-dark(0 1px 2px rgba(20,40,30,.06),0 4px 14px rgba(20,40,30,.06),none)}
+--bg:light-dark(#fbfaf6,#111714);--card:light-dark(#ffffff,#1a221d);--card2:light-dark(#f2f4ee,#222c26);
+--ink:light-dark(#18261e,#edf3ee);--mute:light-dark(#647369,#9dada3);--line:light-dark(#e4e8df,#2d3831);
+--pri:light-dark(#1f6b4a,#74d6a2);--priInk:light-dark(#ffffff,#0f1a14);--priSoft:light-dark(#e2f2e8,#1e3a2b);
+--coral:light-dark(#d9542f,#ff8c6e);--coralSoft:light-dark(#fde8e1,#3a2219);
+--sun:light-dark(#b98200,#ffcc4d);--sunSoft:light-dark(#fff1c9,#382d10);
+--blue:light-dark(#2f7fc6,#7dbbf2);--blueSoft:light-dark(#e1eefb,#1a2c3d);
+--shadow:light-dark(0 1px 2px rgba(20,40,30,.05),0 4px 14px rgba(20,40,30,.05),none)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;font-weight:900}
-h1{font-size:32px}h2{font-size:21px;font-weight:800}h3{font-size:17px;font-weight:800}
-p{margin:0}
-button{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:30px;font-weight:900}h2{font-size:20px;font-weight:800}h3{font-size:17px;font-weight:800}
+p{margin:0}button{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
-/* navigation */
 nav{position:sticky;top:0;height:100vh;padding:28px 14px;display:flex;flex-direction:column;gap:6px;background:var(--card);border-right:1px solid var(--line)}
 nav .brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:19px;padding:0 10px 22px}
 nav .brand svg{width:30px;height:30px}
@@ -42,162 +41,193 @@ nav button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;pad
 nav button svg{width:22px;height:22px;flex:none}
 nav button.on{background:var(--priSoft);color:var(--pri)}
 nav button:focus-visible{outline:3px solid var(--sun)}
-main{padding:30px max(4vw,18px) 130px;max-width:900px;width:100%}
+main{padding:28px max(4vw,16px) 120px;max-width:880px;width:100%}
 section[hidden]{display:none}
-.card{background:var(--card);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
 .mute{color:var(--mute)}.small{font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .between{justify-content:space-between}
-.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--pri);color:var(--priInk);font-weight:800}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--pri);color:var(--priInk);font-weight:800;text-align:center}
 .btn.soft{background:var(--priSoft);color:var(--pri)}
-.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.wide{width:100%}
 .btn:focus-visible,.chip:focus-visible,.tile:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{all:unset;cursor:pointer;flex:none;padding:9px 15px;border-radius:999px;background:var(--card2);font-weight:700;font-size:15px;white-space:nowrap}
+.chip{all:unset;cursor:pointer;flex:none;padding:9px 15px;border-radius:999px;background:var(--card2);font-weight:700;font-size:15px;white-space:nowrap;text-align:center}
 .chip.on{background:var(--ink);color:var(--bg)}
-input[type=text],input[type=search],input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
-.head{margin-bottom:18px}
-.head .date{font-weight:700;color:var(--mute);font-size:15px}.head .date::first-letter{text-transform:uppercase}
-/* hero du jour */
-.hero{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center}
-.ring{width:132px;height:132px;position:relative}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card2);border-radius:14px;padding:4px;gap:4px}
+.seg button{all:unset;cursor:pointer;text-align:center;white-space:nowrap;padding:9px 4px;border-radius:10px;font-weight:800;font-size:15px;color:var(--mute)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+input[type=text],input[type=search],input[type=date]{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;-webkit-appearance:none;appearance:none}
+input[type=date]{display:block}
+.head{margin-bottom:16px}
+.head .date{font-weight:700;color:var(--mute);font-size:15px}
+.head .date::first-letter{text-transform:uppercase}
+.arrows{display:flex;gap:6px;flex:none}
+.arrows button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:900;font-size:20px}
+.arrows button[disabled]{opacity:.3;cursor:default}
+/* hero */
+.hero{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;align-items:center}
+.ring{width:118px;height:118px;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1}
-.ring .num b{font-size:38px;font-weight:900}.ring .num span{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-top:4px}
+.ring .num b{font-size:36px;font-weight:900}.ring .num span{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-top:4px}
 #ringv{transition:stroke-dashoffset .6s cubic-bezier(.3,1.4,.5,1),stroke .3s}
-.msg{font-size:20px;font-weight:900;margin-bottom:6px}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;max-width:330px}
-.week div{text-align:center;font-size:12px;font-weight:800;color:var(--mute)}
-.week i{display:block;aspect-ratio:1;border-radius:50%;background:var(--line);margin-top:4px;display:grid;place-items:center;font-style:normal}
+.msg{font-size:18px;font-weight:900;line-height:1.2;margin-bottom:8px}
+.streak{display:inline-flex;gap:6px;align-items:center;background:var(--sunSoft);color:var(--sun);font-weight:900;padding:4px 12px 4px 8px;border-radius:999px;font-size:14px}
+.streak svg{width:16px;height:16px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px;max-width:300px}
+.week div{text-align:center;font-size:11.5px;font-weight:800;color:var(--mute)}
+.week i{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:var(--line);margin:3px auto 0;width:100%;max-width:30px;font-style:normal}
 .week i.ok{background:var(--pri)}.week i.half{background:var(--sunSoft);box-shadow:inset 0 0 0 2px var(--sun)}
-.week i.today{box-shadow:inset 0 0 0 2.5px var(--ink)}.week i.ok.today{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--pri)}
+.week i.sel{outline:2.5px solid var(--ink);outline-offset:1.5px}
 .week i.fut{opacity:.45}
 .week i svg{width:60%;height:60%}
-.streak{display:inline-flex;gap:6px;align-items:center;background:var(--sunSoft);color:var(--sun);font-weight:900;padding:5px 12px 5px 8px;border-radius:999px;font-size:15px}
-.streak svg{width:18px;height:18px}
 /* tuiles */
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:20px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;min-height:128px;transition:transform .15s,background .2s}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:20px;padding:13px 13px 14px;display:flex;flex-direction:column;gap:9px;min-height:124px;transition:transform .15s,background .2s}
 .tile:active{transform:scale(.97)}
-.tile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--t)}
+.tile .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--t)}
 .tile .ic svg{width:26px;height:26px}
-.tile b{font-weight:800;font-size:16px;line-height:1.2}
-.tile small{color:var(--mute);font-size:13.5px;line-height:1.3;margin-top:-6px;padding-right:26px}
+.tile b{font-weight:800;font-size:16px;line-height:1.2;padding-right:4px}
+.tile small{color:var(--mute);font-size:13.5px;line-height:1.3;margin-top:-5px}
 .tile .tick{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
 .tile.on{background:var(--priSoft);border-color:transparent}
 .tile.on .tick{background:var(--pri);border-color:var(--pri)}
 .tile.on .tick::after{content:"";width:7px;height:13px;border:solid var(--priInk);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.tile .info{all:unset;cursor:pointer;position:absolute;bottom:8px;right:8px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:var(--mute);font-weight:900;font-size:14px}
-.fish{display:flex;gap:14px;align-items:center}
-.fish .ic{width:52px;height:52px;border-radius:16px;background:#d8ecff;display:grid;place-items:center;flex:none}
-:root[data-theme=dark] .fish .ic{background:#1c3044}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fish .ic{background:#1c3044}}
-.fish .ic svg{width:30px;height:30px}
-.dots{display:flex;gap:6px;margin-top:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:#3b8fd9}
-.switch{all:unset;cursor:pointer;margin-left:auto;flex:none;padding:10px 16px;border-radius:999px;font-weight:800;background:var(--card2)}
-.switch.on{background:#3b8fd9;color:#fff}
-.wk{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.wk:first-child{border-top:0}
-.wk .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
-.wk .ic svg{width:26px;height:26px}
-.wk .grow{flex:1}.wk small{display:block;color:var(--mute);font-size:13.5px}
-.wk .bar{display:flex;gap:4px;margin-top:6px}.wk .bar i{height:7px;flex:1;max-width:26px;border-radius:4px;background:var(--line)}
-.wk .bar i.on{background:var(--c)}.wk .bar i.over{background:var(--coral)}
-.step{display:flex;align-items:center;gap:4px;flex:none}
-.step button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:900;font-size:20px}
-.step b{min-width:22px;text-align:center;font-size:17px}
-/* idée repas */
-.idea{border-radius:18px;background:var(--card2);padding:16px;margin-top:14px}
-.idea .t{font-weight:900;font-size:19px;margin:4px 0 4px}
-.idea .meta{font-size:14px;color:var(--mute);font-weight:700}
-.idea ul,.idea ol{margin:10px 0 0;padding-left:20px}
-.idea li{margin:3px 0}
-.badge{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px}
-.badge.g{background:var(--priSoft);color:var(--pri)}.badge.a{background:var(--sunSoft);color:var(--sun)}.badge.r{background:var(--coralSoft);color:var(--coral)}
+.tile .info{position:absolute;top:11px;right:46px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:var(--mute);font-weight:900;font-size:14px;background:var(--card2)}
+.tile.on .info{background:var(--card)}
+/* menu */
+.today-menu .m{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.today-menu .m:first-of-type{border-top:0}
+.when{flex:none;width:54px;font-size:13px;font-weight:800;color:var(--mute)}
+.today-menu .m b{flex:1;font-weight:800;line-height:1.25}
+.today-menu .chev,.chev{color:var(--mute);font-weight:900}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.days button{all:unset;cursor:pointer;text-align:center;padding:8px 0;border-radius:12px;font-weight:800;font-size:14px;line-height:1.15;color:var(--mute)}
+.days button small{display:block;font-size:11px;font-weight:700}
+.days button.on{background:var(--ink);color:var(--bg)}
+.days button.today:not(.on){box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.meal{margin-top:12px}
+.meal .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.meal .lbl{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.meal .t{font-size:19px;font-weight:900;line-height:1.2}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.badge.g{background:var(--priSoft);color:var(--pri)}.badge.a{background:var(--sunSoft);color:var(--sun)}.badge.r{background:var(--coralSoft);color:var(--coral)}.badge.b{background:var(--blueSoft);color:var(--blue)}.badge.n{background:var(--card2);color:var(--mute)}
+.note{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2);font-size:15px}
+ul.ing,ol.st{margin:8px 0 0;padding-left:20px}ul.ing li,ol.st li{margin:3px 0}
+details.r{border-top:1px solid var(--line)}
+details.r:first-of-type{border-top:0}
+details.r summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;min-height:52px;font-weight:800}
+details.r summary::-webkit-details-marker{display:none}
+details.r summary .chev{margin-left:auto;transition:transform .2s}
+details.r[open] summary .chev{transform:rotate(90deg)}
+details.r .body{padding:0 0 14px}
+.rayon{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:16px 0 4px}
+.rayon:first-child{margin-top:4px}
+.item{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.item .box{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.item.on .box{background:var(--pri);border-color:var(--pri)}
+.item.on .box::after{content:"";width:6px;height:11px;border:solid var(--priInk);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.item.on .nm{text-decoration:line-through;color:var(--mute)}
+.item .nm{flex:1;font-weight:700;line-height:1.25}
+.item .q{font-weight:900;white-space:nowrap}
+.item small{display:block;color:var(--mute);font-weight:600;font-size:13px}
+.progress{height:10px;border-radius:6px;background:var(--card2);overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--pri);border-radius:6px;transition:width .3s}
 /* scanner */
-.scanhero{text-align:center;padding:28px 20px}
-.scanhero .big{width:96px;height:96px;margin:0 auto 14px;border-radius:30px;background:var(--priSoft);display:grid;place-items:center}
-.scanhero .big svg{width:52px;height:52px}
-#reader{width:100%;max-width:480px;margin:14px auto 0;border-radius:18px;overflow:hidden;background:#000}
-#reader:empty{display:none}
-.verdict{border-radius:22px;padding:20px;margin-bottom:16px}
+.scanhero{text-align:center;padding:24px 18px}
+.scanhero .big{width:88px;height:88px;margin:0 auto 12px;border-radius:28px;background:var(--priSoft);display:grid;place-items:center}
+.scanhero .big svg{width:48px;height:48px}
+.cam{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+.cam[hidden]{display:none}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .frame{position:absolute;left:8%;right:8%;top:50%;height:min(30vw,170px);transform:translateY(-50%);border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);border:3px solid #fff}
+.cam .frame::after{content:"";position:absolute;left:10px;right:10px;top:50%;height:2px;background:#ff6b4a;box-shadow:0 0 12px #ff6b4a;animation:scanl 1.6s ease-in-out infinite alternate}
+@keyframes scanl{from{transform:translateY(-40px)}to{transform:translateY(40px)}}
+.cam .ctop{position:relative;z-index:2;display:flex;justify-content:flex-end;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
+.cam .ctop button{all:unset;cursor:pointer;background:rgba(0,0,0,.55);color:#fff;font-weight:800;padding:10px 18px;border-radius:999px}
+.cam .hint{position:absolute;left:16px;right:16px;bottom:calc(40px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-weight:800;font-size:17px;text-shadow:0 1px 4px rgba(0,0,0,.6);z-index:2}
+.verdict{border-radius:22px;padding:18px;margin-bottom:14px}
 .verdict.good{background:var(--priSoft)}.verdict.mod{background:var(--sunSoft)}.verdict.bad{background:var(--coralSoft)}.verdict.unk{background:var(--card2)}
-.verdict .lab{font-weight:900;font-size:26px;display:flex;gap:10px;align-items:center}
-.verdict .lab svg{width:34px;height:34px;flex:none}
+.verdict .lab{font-weight:900;font-size:24px;display:flex;gap:10px;align-items:center}
+.verdict .lab svg{width:32px;height:32px;flex:none}
 .good .lab{color:var(--pri)}.mod .lab{color:var(--sun)}.bad .lab{color:var(--coral)}
-.prod{display:flex;gap:14px;align-items:center;margin-top:12px}
-.prod img{width:60px;height:60px;object-fit:contain;border-radius:12px;background:#fff;flex:none}
-.reasons{list-style:none;padding:0;margin:14px 0 0}
-.reasons li{padding:6px 0 6px 28px;position:relative}
+.prod{display:flex;gap:12px;align-items:center;margin-top:12px}
+.prod img{width:56px;height:56px;object-fit:contain;border-radius:12px;background:#fff;flex:none}
+.reasons{list-style:none;padding:0;margin:12px 0 0}
+.reasons li{padding:5px 0 5px 28px;position:relative;line-height:1.35}
 .reasons li::before{position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px}
 .reasons .p::before{content:"+";background:var(--pri);color:var(--priInk)}
 .reasons .m::before{content:"–";background:var(--coral);color:#fff}
 .reasons .q::before{content:"?";background:var(--line);color:var(--ink)}
-.nut{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:14px}
-.nut div{background:var(--card);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700;color:var(--mute)}
-.nut b{display:block;font-size:17px;color:var(--ink);white-space:nowrap}
+.nut{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.nut div{background:var(--card);border-radius:12px;padding:7px 10px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.nut b{display:block;font-size:16px;color:var(--ink);white-space:nowrap}
 .alt{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--card);font-size:15px}
-/* listes */
-.li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
 .li:first-child{border-top:0}
 .li .grow{flex:1}
 .li small{display:block;color:var(--mute);font-size:14px}
-.swap{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.swap:first-child{border-top:0}
-.swap .from{color:var(--coral);font-weight:800;text-decoration:line-through;text-decoration-thickness:2px}
-.swap .to{color:var(--pri);font-weight:800}
-.swap svg{width:22px;height:22px;color:var(--mute)}
-.swap small{grid-column:1/-1;color:var(--mute);font-size:14px;margin-top:-2px}
-details.r{border-top:1px solid var(--line);padding:4px 0}
-details.r:first-of-type{border-top:0}
-details.r summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;min-height:56px;font-weight:800}
-details.r summary::-webkit-details-marker{display:none}
-details.r summary .chev{margin-left:auto;transition:transform .2s;color:var(--mute)}
-details.r[open] summary .chev{transform:rotate(90deg)}
-details.r .body{padding:0 0 14px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.swap:first-of-type{border-top:0}
+.swap .from{color:var(--coral);font-weight:800;text-decoration:line-through;text-decoration-thickness:2px;line-height:1.25}
+.swap .to{color:var(--pri);font-weight:800;line-height:1.25}
+.swap svg{width:20px;height:20px;color:var(--mute)}
+.swap small{grid-column:1/-1;color:var(--mute);font-size:14px;margin-top:-4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .two h4{margin:0 0 4px;font-size:14px}
 .two ul{margin:0;padding-left:18px;font-size:15px}
-/* suivi */
-.grid30{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px}
-.grid30 i{aspect-ratio:1;border-radius:6px;background:var(--card2)}
-.grid30 i.l1{background:var(--sunSoft);box-shadow:inset 0 0 0 1.5px var(--sun)}
-.grid30 i.l2{background:var(--pri)}
-.grid30 i.today{box-shadow:0 0 0 2px var(--ink)}
-.fig{position:relative;height:190px;margin-top:10px}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.kpi{background:var(--card2);border-radius:16px;padding:12px 14px}
-.kpi span{font-size:13px;font-weight:700;color:var(--mute)}
-.kpi b{display:block;font-size:24px;font-weight:900}
 .dot{width:12px;height:12px;border-radius:50%;flex:none;margin-top:7px}
 .dot.good{background:var(--pri)}.dot.mod{background:var(--sun)}.dot.bad{background:var(--coral)}.dot.unk{background:var(--line)}
+/* suivi */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{background:var(--card2);border-radius:14px;padding:10px 12px}
+.kpi span{display:block;font-size:12.5px;font-weight:700;color:var(--mute);line-height:1.25}
+.kpi b{display:block;font-size:22px;font-weight:900;white-space:nowrap;margin:2px 0}
+.fig{position:relative;height:180px;margin-top:12px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wk{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.wk:first-child{border-top:0}
+.wk .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}
+.wk .ic svg{width:24px;height:24px}
+.wk .grow{flex:1}.wk b{display:block;line-height:1.2}.wk small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.wk .bar{display:flex;gap:4px;margin-top:6px}.wk .bar i{height:6px;flex:1;max-width:22px;border-radius:4px;background:var(--line)}
+.wk .bar i.on{background:var(--c)}.wk .bar i.over{background:var(--coral)}
+.step{display:flex;align-items:center;gap:2px;flex:none}
+.step button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:900;font-size:19px}
+.step b{min-width:20px;text-align:center}
+.grid30{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.grid30 i{aspect-ratio:1;border-radius:5px;background:var(--card2)}
+.grid30 i.l1{background:var(--sunSoft);box-shadow:inset 0 0 0 1.5px var(--sun)}
+.grid30 i.l2{background:var(--pri)}
+.grid30 i.today{outline:2px solid var(--ink);outline-offset:1px}
 textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:10px}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
 .form .full{grid-column:1/-1}
-/* feuille du bas */
+/* feuille + toast */
 .back{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 .back.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border-radius:26px 26px 0 0;padding:10px 22px calc(26px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto;transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1),visibility 0s .28s;max-width:640px;margin:0 auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border-radius:26px 26px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1),visibility 0s .28s;max-width:640px;margin:0 auto}
 .sheet.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.9,.3,1)}
 .sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 16px}
 .sheet h2{margin-bottom:8px}
 .sheet p{margin-bottom:10px}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:800;z-index:30;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:800;z-index:60;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-10px;width:9px;height:14px;border-radius:3px;z-index:40;pointer-events:none;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.6}}
 @media(max-width:820px){
  .app{grid-template-columns:minmax(0,1fr)}
- nav{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:10;gap:4px;border-right:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ nav{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10;gap:2px;border-right:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
  nav .brand{display:none}
- nav button{flex-direction:column;gap:3px;font-size:11.5px;padding:7px 2px;flex:1;justify-content:center;border-radius:14px}
- main{padding-top:calc(22px + env(safe-area-inset-top))}
- h1{font-size:30px}
+ nav button{flex-direction:column;gap:2px;font-size:11px;padding:7px 0;flex:1;justify-content:center;border-radius:14px;white-space:nowrap}
+ main{padding-top:calc(20px + env(safe-area-inset-top))}
 }
 @media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:380px){.hero{grid-template-columns:104px minmax(0,1fr);gap:14px}.ring{width:104px;height:104px}.ring .num b{font-size:30px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:370px){.hero{grid-template-columns:96px minmax(0,1fr);gap:12px}.ring{width:96px;height:96px}.ring .num b{font-size:28px}.two,.kpis{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -206,69 +236,71 @@ textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;border-radi
 <nav aria-label="Navigation">
  <div class="brand"><svg viewBox="0 0 32 32"><path d="M16 28C9 23 3 18 3 11.5 3 7.4 6.2 4.5 9.8 4.5c2.6 0 4.8 1.5 6.2 3.6 1.4-2.1 3.6-3.6 6.2-3.6 3.6 0 6.8 2.9 6.8 7C29 18 23 23 16 28Z" fill="#e8603f"/><path d="M11 15h3l2-4 2.5 8 2-4H23" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cœur léger</div>
  <button data-v="jour" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Aujourd'hui</button>
+ <button data-v="menus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Menus</button>
  <button data-v="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3M8 9v6M11 9v6M14 9v6M17 9v6"/></svg>Scanner</button>
- <button data-v="manger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0ZM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>Manger</button>
+ <button data-v="manger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0ZM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>Conseils</button>
  <button data-v="suivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-8M15 7h5v5"/></svg>Suivi</button>
 </nav>
 <main>
 
 <!-- AUJOURD'HUI -->
 <section id="v-jour">
- <div class="head row between">
+ <div class="head row between" style="flex-wrap:nowrap;align-items:flex-end">
   <div><div class="date" id="today"></div><h1 id="hello">Bonjour</h1></div>
-  <div class="row" style="gap:6px">
-   <button class="chip" id="prev" aria-label="Jour précédent">‹</button>
-   <button class="chip" id="next" aria-label="Jour suivant">›</button>
-  </div>
+  <div class="arrows"><button id="prev" aria-label="Jour précédent">‹</button><button id="next" aria-label="Jour suivant">›</button></div>
  </div>
  <div class="card hero">
   <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--card2)" stroke-width="13"/><circle id="ringv" cx="60" cy="60" r="50" fill="none" stroke="var(--pri)" stroke-width="13" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><div class="num"><div><b id="ringt">0</b><span>sur 8</span></div></div></div>
   <div>
    <div class="msg" id="msg"></div>
-   <span class="streak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9Z"/></svg><span id="streak">0 jour</span></span>
+   <span class="streak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9Z"/></svg><span id="streak"></span></span>
    <div class="week" id="week"></div>
   </div>
  </div>
  <div class="tiles" id="tiles"></div>
- <div class="card">
-  <div class="row between"><h2>Ma semaine</h2><span class="small mute">repères de nutritionniste</span></div>
-  <div id="wk" style="margin-top:6px"></div>
+ <div class="card today-menu">
+  <div class="row between"><h2>Au menu</h2><span class="small mute" id="tmw"></span></div>
+  <div id="tmenu" style="margin-top:4px"></div>
  </div>
- <div class="card">
-  <div class="row between"><h2 id="ideaTitle">On mange quoi ?</h2><button class="chip" id="another">Autre idée ↻</button></div>
-  <div class="chips" id="modes" style="margin-top:12px"></div>
-  <div id="idea"></div>
+</section>
+
+<!-- MENUS -->
+<section id="v-menus" hidden>
+ <div class="head"><h1>Mes menus</h1><p class="mute" style="margin-top:6px">Midi et soir pour une personne. Tu cuisines 4 à 5 fois par semaine, le reste du temps tu manges les restes.</p></div>
+ <div class="seg" id="wsel" style="margin-bottom:10px"><button data-w="A">Semaine A</button><button data-w="B">Semaine B</button></div>
+ <div class="seg" id="msel" style="margin-bottom:14px"><button data-m="repas" class="on">Repas</button><button data-m="courses">Liste de courses</button></div>
+ <div id="mrepas">
+  <div class="card" style="padding:10px"><div class="days" id="days"></div></div>
+  <div id="dayMeals"></div>
  </div>
+ <div id="mcourses" hidden></div>
 </section>
 
 <!-- SCANNER -->
 <section id="v-scan" hidden>
- <div class="head"><h1>Scanner</h1><p class="mute" style="margin-top:6px">Vise le code-barres d'un produit : je te dis si c'est bon pour ton cholestérol.</p></div>
+ <div class="head"><h1>Scanner</h1><p class="mute" style="margin-top:6px">Vise le code-barres d'un produit : je te dis s'il est bon pour ton cholestérol.</p></div>
  <div class="card scanhero">
   <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3M8 9v6M11 9v6M14 9v6M17 9v6"/></svg></div>
-  <div class="row" style="justify-content:center">
-   <button class="btn" id="cam">Ouvrir la caméra</button>
-   <label class="btn line" for="photo">Depuis une photo</label>
-   <input type="file" id="photo" accept="image/*" hidden>
-  </div>
-  <div id="reader"></div>
-  <form id="manual" class="row" style="margin-top:14px;flex-wrap:nowrap">
-   <input type="text" id="code" inputmode="numeric" placeholder="Ou tape le numéro du code-barres" autocomplete="off">
-   <button class="btn soft" type="submit" style="flex:none">OK</button>
+  <button class="btn wide" id="cam">Scanner un code-barres</button>
+  <label class="btn line wide" for="photo" style="margin-top:10px">Prendre une photo du code</label>
+  <input type="file" id="photo" accept="image/*" capture="environment" hidden>
+  <form id="manual" class="row" style="margin-top:14px;flex-wrap:nowrap;gap:8px">
+   <input type="text" id="code" inputmode="numeric" placeholder="Ou tape les chiffres du code" autocomplete="off">
+   <button class="btn soft" type="submit" style="flex:none;padding:0 18px">OK</button>
   </form>
   <div id="scanmsg" class="small mute" style="margin-top:10px;min-height:20px"></div>
  </div>
  <div id="result"></div>
- <div class="card"><div class="row between"><h2>Déjà scannés</h2><span class="small mute" id="nscan"></span></div><div id="hist" style="margin-top:6px"></div></div>
+ <div class="card"><div class="row between"><h2>Déjà scannés</h2><span class="small mute" id="nscan"></span></div><div id="hist" style="margin-top:4px"></div></div>
 </section>
 
-<!-- MANGER -->
+<!-- CONSEILS -->
 <section id="v-manger" hidden>
- <div class="head"><h1>Bien manger</h1><p class="mute" style="margin-top:6px">Pas de régime triste : des échanges malins et des repas qui ont du goût.</p></div>
- <div class="chips" id="mtabs" style="margin-bottom:14px">
-  <button class="chip on" data-t="swaps">Remplacer</button>
-  <button class="chip" data-t="recettes">Recettes</button>
+ <div class="head"><h1>Conseils</h1><p class="mute" style="margin-top:6px">Pas de régime triste : des échanges malins et des repas qui ont du goût.</p></div>
+ <div class="chips" id="mtabs" style="margin-bottom:12px">
+  <button class="chip on" data-t="idees">Idées repas</button>
   <button class="chip" data-t="resto">Resto & livraison</button>
+  <button class="chip" data-t="swaps">Remplacer</button>
   <button class="chip" data-t="aliments">Aliments</button>
   <button class="chip" data-t="regles">L'essentiel</button>
  </div>
@@ -279,29 +311,36 @@ textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;border-radi
 <section id="v-suivi" hidden>
  <div class="head"><h1>Mon suivi</h1></div>
  <div class="card">
-  <div class="row between"><h2>LDL (« mauvais » cholestérol)</h2></div>
-  <div class="kpis" style="margin-top:12px" id="kpis"></div>
+  <h2>Mon LDL</h2>
+  <p class="small mute" style="margin-bottom:12px">Le « mauvais » cholestérol, en g/L</p>
+  <div class="kpis" id="kpis"></div>
   <div class="fig" id="ldlfig"><svg id="ldlsvg"></svg></div>
-  <details class="r" style="margin-top:6px"><summary>Ajouter une prise de sang<span class="chev">›</span></summary><div class="body">
+  <details class="r" style="margin-top:8px"><summary>Ajouter une prise de sang<span class="chev">›</span></summary><div class="body">
    <form id="labf" class="form">
-    <label class="full small mute">Date<input type="date" id="l-date"></label>
+    <label class="full small mute">Date<input type="date" id="l-date" style="margin-top:4px"></label>
     <input type="text" id="l-ldl" inputmode="decimal" placeholder="LDL (g/L)">
     <input type="text" id="l-ct" inputmode="decimal" placeholder="Total (g/L)">
     <input type="text" id="l-hdl" inputmode="decimal" placeholder="HDL (g/L)">
-    <input type="text" id="l-tg" inputmode="decimal" placeholder="Triglycérides (g/L)">
+    <input type="text" id="l-tg" inputmode="decimal" placeholder="Triglycér. (g/L)">
     <button class="btn full" type="submit">Enregistrer</button>
    </form>
-   <div id="labs" style="margin-top:10px"></div>
+   <div id="labs" style="margin-top:8px"></div>
   </div></details>
  </div>
  <div class="card">
   <h2>Prochaine prise de sang</h2>
-  <div style="margin-top:10px"><b id="nextTxt" style="font-size:24px;font-weight:900"></b><div class="small mute" id="nextSub"></div></div><label class="small mute" style="display:block;margin-top:12px">Changer la date<input type="date" id="nextDate" style="margin-top:4px"></label>
+  <div style="margin-top:8px"><b id="nextTxt" style="font-size:24px;font-weight:900"></b><div class="small mute" id="nextSub"></div></div>
+  <label class="small mute" style="display:block;margin-top:12px">Changer la date<input type="date" id="nextDate" style="margin-top:4px"></label>
+ </div>
+ <div class="card">
+  <div class="row between"><h2>Repères de la semaine</h2></div>
+  <p class="small mute" style="margin-top:4px">Compte ici ce que tu manges hors menu. Les + et − s'ajoutent au jour d'aujourd'hui.</p>
+  <div id="wk" style="margin-top:4px"></div>
  </div>
  <div class="card">
   <div class="row between"><h2>30 derniers jours</h2><span class="small mute" id="rate"></span></div>
-  <div class="grid30" id="grid" style="margin-top:14px"></div>
-  <div class="row small mute" style="margin-top:12px;gap:16px"><span class="row" style="gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--pri)"></i>6 cases ou plus</span><span class="row" style="gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--sunSoft);box-shadow:inset 0 0 0 1.5px var(--sun)"></i>en partie</span></div>
+  <div class="grid30" id="grid" style="margin-top:12px"></div>
+  <div class="row small mute" style="margin-top:12px;gap:14px"><span class="row" style="gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--pri)"></i>6 cases ou plus</span><span class="row" style="gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--sunSoft);box-shadow:inset 0 0 0 1.5px var(--sun)"></i>en partie</span></div>
  </div>
  <div class="card">
   <details class="r"><summary>Réglages et sauvegarde<span class="chev">›</span></summary><div class="body">
@@ -311,317 +350,420 @@ textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;border-radi
    <div class="row" style="margin-top:8px"><button class="btn line" id="copy">Copier</button><button class="btn line" id="restore">Restaurer</button></div>
   </div></details>
  </div>
- <p class="small mute" style="padding:0 6px">Cette appli donne des repères alimentaires généraux ; elle ne remplace pas l'avis de ton médecin.</p>
+ <p class="small mute" style="padding:0 6px">Cette appli donne des repères alimentaires généraux. Elle ne remplace pas l'avis de ton médecin.</p>
 </section>
 
 </main>
 </div>
+<div class="cam" id="camview" hidden>
+ <video id="vid" playsinline muted autoplay></video>
+ <div class="frame"></div>
+ <div class="ctop"><button id="camx">Fermer</button></div>
+ <div class="hint" id="camhint">Place le code-barres dans le cadre</div>
+</div>
 <div class="back" id="back"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetc"></div><button class="btn line" id="sheetx" style="width:100%;margin-top:10px">Fermer</button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetc"></div><button class="btn line wide" id="sheetx" style="margin-top:12px">Fermer</button></div>
 <div class="toast" id="toast"></div>
 
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY="chol.v1";
-let S={days:{},scans:[],labs:[],name:"",next:""};
-try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const DEF={days:{},scans:[],labs:[],name:"",next:"",mw:"",cart:{A:[],B:[]}};
+let S=JSON.parse(JSON.stringify(DEF));
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"));S.cart=Object.assign({A:[],B:[]},S.cart||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const iso=d=>{const z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())};
 const parse=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
-const day=k=>S.days[k]||(S.days[k]={c:[],fish:false});
+const day=k=>S.days[k]||(S.days[k]={c:[]});
 const fmt=(x,n=1)=>(Math.round(x*10**n)/10**n).toString().replace(".",",");
-let tt;const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200)};
-function sheet(html){$("#sheetc").innerHTML=html;$("#sheet").classList.add("on");$("#back").classList.add("on")}
+const dow=d=>(d.getDay()+6)%7;
+let tt;const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2300)};
+function sheet(h){$("#sheetc").innerHTML=h;$("#sheet").scrollTop=0;$("#sheet").classList.add("on");$("#back").classList.add("on")}
 const closeSheet=()=>{$("#sheet").classList.remove("on");$("#back").classList.remove("on")};
 $("#back").onclick=closeSheet;$("#sheetx").onclick=closeSheet;
 
-/* ---------- icônes des habitudes ---------- */
+/* ================= HABITUDES ================= */
 const IC={
- beurre:'<svg viewBox="0 0 32 32"><path d="M6 20l4-8h16l-4 8Z" fill="#f2c94c"/><path d="M6 20h16v4H6Z" fill="#e0b13a"/><path d="M22 20l4-8v4l-4 8Z" fill="#c99a2e"/><path d="M4 6l24 22" stroke="#e8603f" stroke-width="3" stroke-linecap="round"/></svg>',
- sauce:'<svg viewBox="0 0 32 32"><path d="M5 14h22v4a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8Z" fill="#c0392b"/><rect x="3" y="12" width="26" height="4" rx="2" fill="#8e2a20"/><path d="M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4" stroke="#b0b8b2" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
- viande:'<svg viewBox="0 0 32 32"><path d="M8 8c6-4 17-2 18 7s-8 12-14 9S2 12 8 8Z" fill="#d9534f"/><path d="M11 12c4-2 10-1 10 4s-6 6-9 4-4-6-1-8Z" fill="#f08a84"/><text x="16" y="19" text-anchor="middle" font-size="7" font-weight="900" fill="#fff" font-family="Nunito">5%</text></svg>',
+ beurre:'<svg viewBox="0 0 32 32"><path d="M6 20l4-8h16l-4 8Z" fill="#f2c94c"/><path d="M6 20h16v4H6Z" fill="#e0b13a"/><path d="M22 20l4-8v4l-4 8Z" fill="#c99a2e"/><path d="M5 6l22 21" stroke="#e8603f" stroke-width="3" stroke-linecap="round"/></svg>',
+ sauce:'<svg viewBox="0 0 32 32"><path d="M5 14h22v4a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8Z" fill="#c0392b"/><rect x="3" y="12" width="26" height="4" rx="2" fill="#8e2a20"/><path d="M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4" stroke="#9aa59e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+ viande:'<svg viewBox="0 0 32 32"><path d="M8 8c6-4 17-2 18 7s-8 12-14 9S2 12 8 8Z" fill="#d9534f"/><path d="M11 12c4-2 10-1 10 4s-6 6-9 4-4-6-1-8Z" fill="#f08a84"/></svg>',
  leg:'<svg viewBox="0 0 32 32"><path d="M20 8 8 26c-1 2 1 3 3 2L26 14c2-3-3-8-6-6Z" fill="#f08a24"/><path d="M21 9c1-3 4-5 6-5-1 2-1 4-3 5M22 10c3-1 6 0 7 2-2 0-4 1-6 0" fill="#3aa35b"/></svg>',
  legum:'<svg viewBox="0 0 32 32"><ellipse cx="11" cy="13" rx="6" ry="4.5" fill="#b5653a" transform="rotate(-20 11 13)"/><ellipse cx="21" cy="11" rx="5" ry="4" fill="#d9a441" transform="rotate(15 21 11)"/><ellipse cx="17" cy="21" rx="6" ry="4.5" fill="#8a4b2c" transform="rotate(10 17 21)"/></svg>',
- avoine:'<svg viewBox="0 0 32 32"><path d="M4 15h24a12 12 0 0 1-24 0Z" fill="#7aa6d6"/><ellipse cx="16" cy="15" rx="12" ry="3" fill="#f1e2bf"/><circle cx="12" cy="14" r="1.5" fill="#c0392b"/><circle cx="18" cy="15" r="1.5" fill="#5b3f99"/><circle cx="21" cy="13.5" r="1.3" fill="#c0392b"/></svg>',
- portion:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#e9ecef"/><circle cx="16" cy="16" r="9" fill="#fff"/><path d="M16 7a9 9 0 0 1 0 18Z" fill="#5cb85c"/><path d="M16 16H7a9 9 0 0 1 9-9Z" fill="#e0a36a"/><path d="M16 16v9a9 9 0 0 1-9-9Z" fill="#f2c94c"/></svg>',
- bouge:'<svg viewBox="0 0 32 32"><circle cx="19" cy="6" r="3" fill="#e8603f"/><path d="M17 10l-4 7 5 3-2 7M17 10l4 5 4-1M13 17l-5 2" stroke="#e8603f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+ complet:'<svg viewBox="0 0 32 32"><path d="M5 14c0-5 5-8 11-8s11 3 11 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z" fill="#c8894a"/><path d="M8 14c0-3 4-5 8-5s8 2 8 5v10H8Z" fill="#e8c08a"/><g fill="#a5692f"><circle cx="12" cy="16" r="1"/><circle cx="17" cy="14" r="1"/><circle cx="20" cy="19" r="1"/><circle cx="13" cy="21" r="1"/></g></svg>',
+ portion:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#dfe4df"/><circle cx="16" cy="16" r="9" fill="#fff"/><path d="M16 7a9 9 0 0 1 0 18Z" fill="#5cb85c"/><path d="M16 16H7a9 9 0 0 1 9-9Z" fill="#e0a36a"/><path d="M16 16v9a9 9 0 0 1-9-9Z" fill="#f2c94c"/></svg>',
+ bouge:'<svg viewBox="0 0 32 32"><circle cx="19" cy="6" r="3" fill="#e8603f"/><path d="M17 10l-4 7 5 3-2 7M17 10l4 5 4-1M13 17l-5 2" stroke="#e8603f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ fish:'<svg viewBox="0 0 32 32"><path d="M4 16c5-7 14-8 20-2l4-4v12l-4-4c-6 6-15 5-20-2Z" fill="#3b8fd9"/><circle cx="10" cy="15" r="1.6" fill="#fff"/></svg>',
+ oeuf:'<svg viewBox="0 0 32 32"><ellipse cx="16" cy="17" rx="9" ry="11" fill="#fff" stroke="#e5d6b8" stroke-width="1.5"/><circle cx="16" cy="19" r="4.5" fill="#f2b632"/></svg>',
+ fun:'<svg viewBox="0 0 32 32"><path d="M16 4l3.5 7.5 8 1-6 5.5 1.6 8L16 22l-7.1 4 1.6-8-6-5.5 8-1Z" fill="#9b59b6"/></svg>'};
 const HAB=[
- ["beurre","Ni beurre ni crème","Huile d'olive ou colza","#fdf3d6","Le beurre et la crème sont tes plus gros apports de graisses saturées, celles qui font monter le LDL. Cuisine à l'huile d'olive, assaisonne au colza. Sur le pain : purée d'amande, ou margarine enrichie en stérols."],
- ["sauce","Sauce maligne","Vin, tomate, moutarde","#fde4e0","Garde tes plats en sauce ! Change juste la liaison : vin + bouillon + fécule, sauce tomate, moutarde, ou fromage blanc 0 % ajouté hors du feu à la place de la crème."],
- ["viande","Viande maigre","Haché 5 % ou volaille","#fde1df","Steak haché 5 % plutôt que 15 ou 20 % : 3 à 4 fois moins de saturés pour le même goût en sauce. Viande rouge 2 fois par semaine max, sinon volaille, poisson, œufs, légumineuses."],
- ["leg","Légumes à chaque repas","Surgelés = OK","#e1f3e3","Les surgelés nature et les conserves comptent autant que le frais et ne s'abîment pas. Vise une moitié d'assiette de légumes."],
- ["legum","Légumineuses","Lentilles, pois chiches","#f3e6da","Lentilles, pois chiches, haricots : fibres + protéines sans graisses saturées. La conserve égouttée, c'est parfait. Dans une salade, une sauce bolognaise ou un curry."],
- ["avoine","Petit-déj fibres","Avoine, pain complet","#e1ecf8","Les flocons d'avoine contiennent des bêta-glucanes, des fibres qui captent le cholestérol. Porridge, muesli maison, ou pain complet / au seigle."],
- ["portion","Une seule assiette","Pas de resservir","#eef0f2","Moitié légumes, un quart protéines, un quart féculents. On se sert une fois, on savoure, et le reste part en barquette pour demain."],
- ["bouge","30 min qui bougent","Marche, vélo, escaliers","#fde9e2","La marche rapide aide à remonter le bon cholestérol (HDL) et à baisser les triglycérides. 30 minutes, même en plusieurs fois."]];
+ ["beurre","Ni beurre ni crème","Huile d'olive ou colza","#fdf3d6","Le beurre et la crème sont tes plus gros apports de graisses saturées, celles qui font monter le LDL. Cuisine à l'huile d'olive, assaisonne à l'huile de colza."],
+ ["sauce","Sauce maligne","Vin, tomate, moutarde","#fde4e0","Garde tes plats en sauce, change juste la liaison : vin + bouillon + fécule, sauce tomate, moutarde, ou fromage blanc 0 % ajouté hors du feu à la place de la crème."],
+ ["viande","Viande maigre","Haché 5 % ou volaille","#fde1df","Steak haché à 5 % plutôt qu'à 15 ou 20 % : 3 à 4 fois moins de graisses saturées pour le même goût. Viande rouge 2 fois par semaine maximum, sinon volaille, poisson, œufs ou légumineuses."],
+ ["leg","Légumes midi et soir","Surgelés : ça compte","#e1f3e3","Les surgelés nature et les conserves comptent autant que le frais et ne s'abîment pas. Vise une demi-assiette de légumes à chaque repas."],
+ ["legum","Légumineuses","Lentilles, pois chiches","#f3e6da","Lentilles, pois chiches, haricots : des fibres et des protéines sans graisses saturées. La conserve égouttée, c'est parfait."],
+ ["complet","Féculents complets","Pâtes, riz, pain complets","#f6ead8","Les versions complètes apportent les fibres qui aident à faire baisser le LDL, et calent plus longtemps."],
+ ["portion","Une seule assiette","Pas de resservir","#eef0f2","Une demi-assiette de légumes, un quart de protéines, un quart de féculents. On se sert une fois, on savoure, et le reste part en boîte pour le lendemain."],
+ ["bouge","30 min qui bougent","Marche, vélo, escaliers","#fde9e2","La marche rapide aide à faire monter le bon cholestérol (HDL) et à baisser les triglycérides. 30 minutes par jour, même en plusieurs fois."]];
 const HID=new Set(HAB.map(h=>h[0]));
 const cnt=k=>(S.days[k]?.c||[]).filter(x=>HID.has(x)).length;
 
-/* ---------- Aujourd'hui ---------- */
 let cur=new Date();
-const MSG=[[0,"C'est parti ! Touche une case dès qu'une habitude est faite."],[1,"Bon début, continue !"],[3,"Tu es sur la bonne voie."],[5,"Plus qu'une pour une journée tenue !"],[6,"Journée tenue, bravo !"],[8,"Journée parfaite. Chapeau."]];
-function hello(){const h=new Date().getHours();const n=S.name?" "+S.name:"";return(h<5||h>=18?"Bonsoir":"Bonjour")+n}
+const MSG=[[0,"Touche une case dès qu'une habitude est faite."],[1,"Bon début !"],[3,"Tu es sur la bonne voie."],[5,"Plus qu'une pour tenir ta journée."],[6,"Journée tenue, bravo !"],[8,"Journée parfaite !"]];
+function hello(){const h=new Date().getHours();return(h<5||h>=18?"Bonsoir":"Bonjour")+(S.name?" "+S.name:"")}
+function streak(){let n=0,d=new Date();if(cnt(iso(d))<6)d.setDate(d.getDate()-1);while(cnt(iso(d))>=6){n++;d.setDate(d.getDate()-1)}return n}
 function renderDay(){
- const k=iso(cur),today=iso(new Date()),d=day(k),n=cnt(k);
- $("#today").textContent=k===today?new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"Tu regardes le "+cur.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
- $("#hello").textContent=k===today?hello():"Rattrapage";
- $("#next").style.visibility=k>=today?"hidden":"visible";
+ const k=iso(cur),today=iso(new Date()),d=day(k),n=cnt(k),isT=k===today;
+ $("#today").textContent=cur.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+ $("#hello").textContent=isT?hello():"Rattrapage";
+ $("#next").disabled=k>=today;
  $("#ringt").textContent=n;
  $("#ringv").style.strokeDashoffset=314.16*(1-n/8);
- $("#ringv").style.stroke=n>=6?"var(--pri)":n>0?"var(--sun)":"var(--card2)";
- $("#msg").textContent=MSG.filter(m=>n>=m[0]).pop()[1];
- const st=streak();$("#streak").textContent=st+(st>1?" jours d'affilée":" jour d'affilée");
- const mon=new Date(cur);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+ $("#ringv").style.stroke=n>=6?"var(--pri)":"var(--sun)";
+ $("#msg").textContent=isT||n?MSG.filter(m=>n>=m[0]).pop()[1]:"Coche ce que tu as fait ce jour-là.";
+ const st=streak();$("#streak").textContent=st?st+(st>1?" jours d'affilée":" jour d'affilée"):"Lance ta série";
+ const mon=new Date(cur);mon.setDate(mon.getDate()-dow(mon));
  $("#week").innerHTML=["L","M","M","J","V","S","D"].map((l,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);const kk=iso(x),c=cnt(kk);
-  const cl=(c>=6?"ok":c>0?"half":"")+(kk===k?" today":"")+(kk>today?" fut":"");
-  return `<div>${l}<i class="${cl}">${c>=6?'<svg viewBox="0 0 24 24" fill="none" stroke="var(--priInk)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-9"/></svg>':""}</i></div>`}).join("");
- $("#tiles").innerHTML=HAB.map(([id,t,s,col])=>`<button class="tile ${d.c.includes(id)?"on":""}" data-h="${id}" aria-pressed="${d.c.includes(id)}"><span class="ic" style="--t:${col}">${IC[id]}</span><span class="tick"></span><b>${t}</b><small>${s}</small><span class="info" data-i="${id}" aria-label="En savoir plus">?</span></button>`).join("");
- renderWeek();
+  return `<div>${l}<i class="${c>=6?"ok":c>0?"half":""}${kk===k?" sel":""}${kk>today?" fut":""}">${c>=6?'<svg viewBox="0 0 24 24" fill="none" stroke="var(--priInk)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-9"/></svg>':""}</i></div>`}).join("");
+ $("#tiles").innerHTML=HAB.map(([id,t,s,col])=>{const on=d.c.includes(id);return `<div class="tile ${on?"on":""}" role="button" tabindex="0" data-h="${id}" aria-pressed="${on}"><span class="ic" style="--t:${col}">${IC[id]}</span><span class="tick"></span><span class="info" data-i="${id}" role="button" aria-label="Pourquoi ?">?</span><b>${t}</b><small>${s}</small></div>`}).join("");
+ renderTodayMenu();
 }
-function streak(){let n=0,d=new Date();if(cnt(iso(d))<6)d.setDate(d.getDate()-1);while(cnt(iso(d))>=6){n++;d.setDate(d.getDate()-1)}return n}
-const WK=[
- ["fish","Poisson gras",2,"min","#3b8fd9","Sardine, maquereau, saumon, hareng : les oméga-3 protègent le cœur.",'<svg viewBox="0 0 32 32"><path d="M4 16c5-7 14-8 20-2l4-4v12l-4-4c-6 6-15 5-20-2Z" fill="#3b8fd9"/><circle cx="10" cy="15" r="1.6" fill="#fff"/></svg>',"#d8ecff"],
- ["legw","Repas aux légumineuses",4,"min","#b5653a","Lentilles, pois chiches, haricots : fibres + protéines végétales.",IC.legum,"#f3e6da"],
- ["red","Viande rouge",2,"max","#d9534f","Bœuf, porc, agneau : 2 fois par semaine maximum, en morceaux maigres.",IC.viande,"#fde1df"],
- ["oeuf","Œufs",6,"max","#e0a020","Jusqu'à 4 à 6 par semaine, sans souci.",'<svg viewBox="0 0 32 32"><ellipse cx="16" cy="17" rx="9" ry="11" fill="#fff" stroke="#e5d6b8" stroke-width="1.5"/><circle cx="16" cy="19" r="4.5" fill="#f2b632"/></svg>',"#fff3cf"],
- ["fun","Repas plaisir",2,"max","#9b59b6","Resto, livraison, raclette entre amis : 1 à 2 par semaine, c'est ce qui permet de tenir.",'<svg viewBox="0 0 32 32"><path d="M16 4l3.5 7.5 8 1-6 5.5 1.6 8L16 22l-7.1 4 1.6-8-6-5.5 8-1Z" fill="#9b59b6"/></svg>',"#efe3f6"]];
-const wkDays=()=>{const d=new Date(cur);d.setDate(d.getDate()-((d.getDay()+6)%7));return[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return iso(x)})};
-const wkVal=(k,id)=>{const d=S.days[k];if(!d)return 0;if(id==="fish")return d.fish?(d.w?.fish||1):0;return d.w?.[id]||0};
-const wkSum=id=>wkDays().reduce((a,k)=>a+wkVal(k,id),0);
-function renderWeek(){const k=iso(cur);$("#wk").innerHTML=WK.map(([id,t,goal,kind,col,tip,ic,bg])=>{const n=wkSum(id),today=wkVal(k,id);
- const bars=[...Array(Math.max(goal,n))].map((_,i)=>`<i class="${i<n?(kind==="max"&&i>=goal?"over":"on"):""}"></i>`).join("");
- const sub=kind==="min"?(n>=goal?"Objectif atteint":`${n} sur ${goal} cette semaine`):(n>goal?`${n} cette semaine, c'est un peu trop`:`${n} sur ${goal} max cette semaine`);
- return `<div class="wk" style="--c:${col}"><span class="ic" style="background:${bg}">${ic}</span><div class="grow"><b>${t}</b><small>${sub}</small><div class="bar">${bars}</div></div><div class="step"><button data-wm="${id}" aria-label="Retirer">−</button><b>${today}</b><button data-wp="${id}" aria-label="Ajouter">+</button></div></div>`}).join("")+`<p class="small mute" style="margin-top:8px">Les compteurs + et − concernent le jour affiché.</p>`}
-$("#wk").onclick=e=>{const p=e.target.closest("[data-wp]"),m=e.target.closest("[data-wm]");if(!p&&!m)return;const id=(p||m).dataset.wp||(p||m).dataset.wm;
- const d=day(iso(cur));d.w=d.w||{};let v=wkVal(iso(cur),id)+(p?1:-1);v=Math.max(0,Math.min(5,v));
- if(id==="fish"){d.fish=v>0;d.w.fish=v}else d.w[id]=v;save();renderWeek();
- const w=WK.find(x=>x[0]===id),n=wkSum(id);if(p){if(w[3]==="min"&&n===w[2])toast(w[1]+" : objectif de la semaine atteint");else if(id==="fish")toast("Bien joué, les oméga-3 !");else if(w[3]==="max"&&n>w[2])toast("On lève le pied le reste de la semaine")}};
 function confetti(){const cols=["#1f6b4a","#74d6a2","#e8603f","#ffcc4d","#3b8fd9"];for(let i=0;i<34;i++){const c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%5];c.style.animationDelay=Math.random()*.4+"s";c.style.animationDuration=1.2+Math.random()*.8+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
 $("#tiles").addEventListener("click",e=>{
  const inf=e.target.closest("[data-i]");
- if(inf){e.stopPropagation();const h=HAB.find(x=>x[0]===inf.dataset.i);sheet(`<div class="row" style="margin-bottom:12px"><span class="ic" style="width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:${h[3]}">${IC[h[0]].replace("<svg",'<svg width="30" height="30"')}</span><h2>${h[1]}</h2></div><p>${h[4]}</p>`);return}
+ if(inf){const h=HAB.find(x=>x[0]===inf.dataset.i);sheet(`<div class="row" style="margin-bottom:12px;flex-wrap:nowrap"><span style="width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:${h[3]};flex:none">${IC[h[0]].replace("<svg",'<svg width="30" height="30"')}</span><h2 style="margin:0">${h[1]}</h2></div><p>${h[4]}</p>`);return}
  const b=e.target.closest(".tile");if(!b)return;
  const k=iso(cur),d=day(k),id=b.dataset.h,before=cnt(k);
  d.c=d.c.includes(id)?d.c.filter(x=>x!==id):[...d.c,id];save();
  const after=cnt(k);renderDay();
  if(before<6&&after>=6){confetti();toast("Journée tenue !")}else if(before<8&&after===8)toast("8 sur 8, journée parfaite");
- if(navigator.vibrate)try{navigator.vibrate(12)}catch(x){}
 });
+$("#tiles").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("tile")){e.preventDefault();e.target.click()}});
 $("#prev").onclick=()=>{cur.setDate(cur.getDate()-1);renderDay()};
 $("#next").onclick=()=>{if(iso(cur)<iso(new Date())){cur.setDate(cur.getDate()+1);renderDay()}};
 
-/* ---------- Idées repas ---------- */
-const MODES=[["flemme","Flemme de cuisiner"],["four","Au four"],["rapide","Prêt en 15 min"],["matin","Petit-déj"],["resto","Je commande"]];
+/* ================= MENUS ================= */
+/* quantités exprimées en unités d'achat (boîte, sachet, pot…) */
+const ING={
+ saumon:["Pavés de saumon (frais ou surgelés)","Viande & poisson","pavé","pavés"],
+ poulet:["Filets de poulet","Viande & poisson","filet","filets"],
+ hache:["Steaks hachés 5 % MG","Viande & poisson","steak","steaks"],
+ boeuf:["Bœuf émincé maigre (≈150 g)","Viande & poisson","barquette","barquettes"],
+ oeufs:["Œufs","Frais","boîte de 6","boîtes de 6"],
+ fblanc:["Fromage blanc 0 % (500 g)","Frais","pot","pots"],
+ yaourt:["Yaourts nature (pack de 4)","Frais","pack","packs"],
+ houmous:["Houmous (200 g)","Frais","pot","pots"],
+ fruits:["Fruits de saison (pommes, clémentines, poires…)","Fruits & légumes","fruit","fruits"],
+ citron:["Citrons","Fruits & légumes","citron","citrons"],
+ oignon:["Oignons","Fruits & légumes","oignon","oignons"],
+ tomcerise:["Tomates cerises (250 g)","Fruits & légumes","barquette","barquettes"],
+ salade:["Salade en sachet","Fruits & légumes","sachet","sachets"],
+ concombre:["Concombre","Fruits & légumes","concombre","concombres"],
+ pdt:["Pommes de terre grenaille (1 kg)","Fruits & légumes","sac","sacs"],
+ patate:["Patates douces","Fruits & légumes","patate douce","patates douces"],
+ brocolis:["Brocolis (1 kg)","Surgelés","sachet","sachets"],
+ poelee:["Poêlée de légumes nature (1 kg)","Surgelés","sachet","sachets"],
+ hvert:["Haricots verts (1 kg)","Surgelés","sachet","sachets"],
+ julienne:["Julienne de légumes (≈600 g)","Surgelés","sachet","sachets"],
+ poivrons:["Poivrons en lanières (≈600 g)","Surgelés","sachet","sachets"],
+ cabillaud:["Dos de cabillaud","Surgelés","dos","dos"],
+ lentilles:["Lentilles cuites (boîte 400 g)","Épicerie","boîte","boîtes"],
+ corail:["Lentilles corail (500 g)","Épicerie","paquet","paquets"],
+ poischiches:["Pois chiches (boîte 400 g)","Épicerie","boîte","boîtes"],
+ hrouges:["Haricots rouges (boîte 400 g)","Épicerie","boîte","boîtes"],
+ mais:["Maïs (petite boîte)","Épicerie","boîte","boîtes"],
+ tomconc:["Tomates concassées (boîte 400 g)","Épicerie","boîte","boîtes"],
+ passata:["Coulis de tomate (brique 500 g)","Épicerie","brique","briques"],
+ ratatouille:["Ratatouille cuisinée (boîte 375 g)","Épicerie","boîte","boîtes"],
+ thon:["Thon au naturel","Épicerie","boîte","boîtes"],
+ maquereau:["Maquereau au naturel","Épicerie","boîte","boîtes"],
+ sardines:["Sardines à l'huile d'olive","Épicerie","boîte","boîtes"],
+ soupe:["Soupe de poisson (bocal 780 g)","Épicerie","bocal","bocaux"],
+ veloute:["Velouté de légumes sans crème (1 L)","Épicerie","brique","briques"],
+ pates:["Pâtes complètes (500 g)","Épicerie","paquet","paquets"],
+ riz:["Riz complet (1 kg)","Épicerie","paquet","paquets"],
+ noix:["Noix ou amandes nature (200 g)","Épicerie","sachet","sachets"],
+ pain:["Pain complet tranché (à congeler)","Pain","paquet","paquets"]};
+const RAYONS=["Fruits & légumes","Viande & poisson","Frais","Surgelés","Épicerie","Pain"];
+const PLACARD="Huile d'olive, huile de colza, moutarde, fécule de maïs, bouillon cube, cumin, paprika, curry, herbes de Provence, sauce soja, ail, vinaigre, sel, poivre";
+/* tags : f=poisson, l=légumineuses, r=viande rouge, e=œufs, p=plaisir */
+const W={
+A:[
+ {m:{t:"Salade lentilles, thon et tomates",time:"10 min",tags:"lf",ing:[["lentilles",.5],["thon",1],["tomcerise",.5],["citron",.5]],st:["Égoutter et rincer ½ boîte de lentilles (garde l'autre moitié au frigo pour demain soir)","Ajouter le thon émietté et les tomates cerises coupées en deux","Assaisonner : 1 c. à soupe d'huile de colza, jus de ½ citron, moutarde, sel, poivre"],tip:"Se prépare la veille et s'emporte en boîte."},
+  s:{t:"Saumon, pommes de terre et brocolis au four",time:"35 min",por:2,tags:"f",ing:[["saumon",2],["pdt",.5],["brocolis",.4],["citron",.5],["yaourt",.25]],st:["Pommes de terre coupées en deux + 1 c. à soupe d'huile d'olive : 20 min à 200 °C","Ajouter les brocolis (encore surgelés) et les 2 pavés de saumon, citron, sel, poivre","Encore 15 min","Sauce : 1 yaourt nature + citron + herbes"],tip:"Mets la 2e portion en boîte pour demain midi."}},
+ {m:{rest:[0,"s"]},
+  s:{t:"Bolognaise moitié viande, moitié lentilles",time:"20 min",por:2,tags:"lr",ing:[["hache",2],["lentilles",.5],["passata",1],["oignon",1],["pates",.32]],st:["Faire revenir l'oignon émincé dans 1 c. à soupe d'huile d'olive","Ajouter les 2 steaks hachés émiettés, 3 min","Ajouter le reste des lentilles et le coulis, herbes, 10 min à feu doux","Cuire 160 g de pâtes complètes"],tip:"La 2e portion, c'est pour demain midi."}},
+ {m:{rest:[1,"s"]},
+  s:{t:"Omelette et poêlée de légumes",time:"10 min",tags:"e",ing:[["oeufs",.34],["poelee",.3],["pain",.15]],st:["Poêlée 7 min dans une poêle avec une goutte d'huile d'olive","Battre 2 œufs, les verser sur les légumes, couvrir 3 min","Avec 2 tranches de pain complet"]}},
+ {m:{t:"Salade pois chiches et maquereau",time:"10 min",tags:"lf",ing:[["poischiches",1],["maquereau",1],["concombre",.5],["tomcerise",.5],["citron",.5]],st:["Égoutter et rincer les pois chiches","Ajouter le maquereau émietté, le concombre et les tomates en dés","Huile de colza, citron, cumin, sel, poivre"],tip:"S'emporte en boîte."},
+  s:{t:"Poulet à la moutarde, haricots verts et riz",time:"20 min",por:2,tags:"",ing:[["poulet",2],["fblanc",.4],["hvert",.4],["riz",.14]],st:["Cuire 140 g de riz complet","Poulet en lanières doré dans 1 c. à soupe d'huile d'olive, 8 min","Haricots verts à la vapeur ou à la poêle","Hors du feu : 1 c. à soupe de moutarde + 4 c. à soupe de fromage blanc sur le poulet"],tip:"2e portion pour demain midi."}},
+ {m:{rest:[3,"s"]},
+  s:{t:"Chili sin carne",time:"20 min",por:2,tags:"l",ing:[["hrouges",1],["mais",1],["tomconc",1],["oignon",1],["riz",.14]],st:["Oignon émincé dans un filet d'huile d'olive","Ajouter tomates concassées, haricots rouges et maïs égouttés, cumin, paprika","Mijoter 12 min","Avec 140 g de riz complet"],tip:"2e portion pour demain midi : encore meilleur réchauffé."}},
+ {m:{rest:[4,"s"]},
+  s:{t:"Repas plaisir",plaisir:1,tags:"p",ing:[],st:[],tip:"Resto, livraison ou dîner chez des amis : profite ! L'onglet Conseils › Resto t'aide à bien choisir."}},
+ {m:{t:"Steak haché 5 %, ratatouille et pommes de terre",time:"25 min",tags:"r",ing:[["hache",1],["ratatouille",1],["pdt",.25]],st:["Pommes de terre en quartiers + huile d'olive : 25 min à 200 °C (ou 8 min au micro-ondes puis poêle)","Steak haché à la poêle sans matière grasse","Réchauffer la ratatouille"]},
+  s:{t:"Soupe de poisson et tartines de sardines",time:"5 min",tags:"f",ing:[["soupe",.5],["sardines",1],["pain",.15],["salade",.5]],st:["Chauffer un grand bol de soupe","Pain complet grillé avec les sardines écrasées et un filet de citron","Salade verte à côté"],tip:"Un peu de rouille si tu veux, mais pas de gruyère."}}],
+B:[
+ {m:{t:"Salade pois chiches, thon et crudités",time:"10 min",tags:"lf",ing:[["poischiches",1],["thon",1],["tomcerise",.5],["concombre",.5],["citron",.5]],st:["Égoutter et rincer les pois chiches","Ajouter thon, tomates et concombre en dés","Huile de colza, citron, moutarde"],tip:"Se prépare la veille."},
+  s:{t:"Poulet, patate douce et poivrons au four",time:"35 min",por:2,tags:"",ing:[["poulet",2],["patate",2],["poivrons",.4],["yaourt",.25]],st:["Patates douces en cubes + 1 c. à soupe d'huile d'olive + paprika : 15 min à 200 °C","Ajouter poulet en morceaux et poivrons, 20 min","Sauce : yaourt nature, ail, citron"],tip:"2e portion pour demain midi."}},
+ {m:{rest:[0,"s"]},
+  s:{t:"Papillote de cabillaud et riz complet",time:"25 min",tags:"f",ing:[["cabillaud",1],["julienne",.4],["citron",.5],["riz",.07]],st:["Sur une feuille de papier cuisson : julienne, cabillaud, rondelles de citron, un filet d'huile d'olive","Fermer la papillote : 20 min à 200 °C","Cuire 70 g de riz complet"]}},
+ {m:{t:"Pâtes complètes thon-tomate",time:"15 min",tags:"f",ing:[["pates",.16],["thon",1],["passata",.5],["oignon",.5]],st:["Cuire 80 g de pâtes complètes","Oignon dans un filet d'huile d'olive, ajouter ½ brique de coulis et le thon, 5 min","Mélanger, herbes de Provence"],tip:"Garde le reste du coulis au frigo (3 jours)."},
+  s:{t:"Dal de lentilles corail",time:"25 min",por:2,tags:"l",ing:[["corail",.3],["tomconc",1],["oignon",1],["riz",.14],["yaourt",.25]],st:["Oignon dans 1 c. à soupe d'huile d'olive, curry, cumin","Ajouter 150 g de lentilles corail rincées, les tomates et 40 cl d'eau","Cuire 20 min en remuant","Avec 140 g de riz complet et 1 yaourt nature"],tip:"Sans lait de coco : le yaourt donne l'onctueux. 2e portion pour demain midi."}},
+ {m:{rest:[2,"s"]},
+  s:{t:"Bœuf sauté au basilic et poivrons",time:"15 min",tags:"r",ing:[["boeuf",1],["poivrons",.3],["oignon",.5],["riz",.07]],st:["Cuire 70 g de riz complet","Wok ou poêle très chaude, 1 c. à café d'huile : bœuf 2 min","Ajouter poivrons et oignon, 4 min","Sauce soja, ail, basilic"],tip:"Comme ton Nua Thaï, fait maison."}},
+ {m:{t:"Tartines de sardines et salade",time:"5 min",tags:"f",ing:[["sardines",1],["pain",.15],["salade",.5],["tomcerise",.5]],st:["Écraser les sardines sur le pain complet grillé avec du citron","Salade et tomates cerises à côté"]},
+  s:{t:"Omelette et poêlée de légumes",time:"10 min",tags:"e",ing:[["oeufs",.34],["poelee",.3],["pain",.15]],st:["Poêlée 7 min avec une goutte d'huile d'olive","2 œufs battus par-dessus, couvrir 3 min","Avec 2 tranches de pain complet"]}},
+ {m:{t:"Soupe de poisson et tartine",time:"5 min",tags:"f",ing:[["soupe",.5],["pain",.15]],st:["Chauffer un grand bol de soupe","Pain complet grillé frotté à l'ail"],tip:"Pas de gruyère, un peu de rouille si tu veux."},
+  s:{t:"Repas plaisir",plaisir:1,tags:"p",ing:[],st:[],tip:"Resto, livraison ou dîner chez des amis : profite ! L'onglet Conseils › Resto t'aide à bien choisir."}},
+ {m:{t:"Saumon, haricots verts et pommes de terre",time:"25 min",tags:"f",ing:[["saumon",1],["hvert",.3],["pdt",.25],["citron",.5],["yaourt",.25]],st:["Pommes de terre à la vapeur ou au micro-ondes","Saumon au four 15 min à 200 °C avec citron et huile d'olive","Haricots verts à la vapeur","Sauce yaourt-citron"]},
+  s:{t:"Velouté de légumes et tartines de houmous",time:"5 min",tags:"l",ing:[["veloute",.5],["houmous",.5],["pain",.15]],st:["Chauffer un grand bol de velouté","Tartines de pain complet au houmous"]}}]};
+const EXTRA=[["fruits",14],["noix",1]];
+const DAYN=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+const TAGB={f:["b","Poisson"],l:["g","Légumineuses"],r:["r","Viande rouge"],e:["a","Œufs"],p:["n","Plaisir"]};
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)}
+const autoW=()=>isoWeek(new Date())%2?"A":"B";
+const curW=()=>S.mw||autoW();
+function meal(w,di,slot){const x=W[w][di][slot];if(x.rest){const o=W[w][x.rest[0]][x.rest[1]];return Object.assign({},o,{isRest:1,from:x.rest[0],por:0})}return x}
+let mDay=dow(new Date()),mView="repas";
+function ingLine(k,q){const nm=ING[k][0].replace(/ \(.*\)/,"").toLowerCase(),u=ING[k];
+ const special={oeufs:"2 œufs",pain:"2 tranches de pain complet",pates:`${Math.round(q*500)} g de pâtes complètes`,riz:`${Math.round(q*1000)} g de riz complet`,corail:`${Math.round(q*500)} g de lentilles corail`,poelee:"⅓ de sachet de poêlée de légumes",brocolis:"400 g de brocolis",hvert:`${Math.round(q*1000)} g de haricots verts`,julienne:"un tiers du sachet de julienne",poivrons:"un tiers à la moitié du sachet de poivrons",pdt:`${Math.round(q*1000)} g de pommes de terre`,fblanc:"4 c. à soupe de fromage blanc 0 %",yaourt:"1 yaourt nature",soupe:"un grand bol de soupe de poisson",veloute:"un grand bol de velouté",houmous:"½ pot de houmous",salade:"une poignée de salade",tomcerise:"une demi-barquette de tomates cerises",citron:"½ citron",oignon:q<1?"½ oignon":`${q} oignon${q>1?"s":""}`,concombre:"½ concombre",lentilles:"½ boîte de lentilles",passata:q<1?"½ brique de coulis de tomate":"1 brique de coulis de tomate"};
+ if(special[k])return special[k];
+ const P={saumon:["pavé de saumon","pavés de saumon"],poulet:["filet de poulet","filets de poulet"],hache:["steak haché 5 %","steaks hachés 5 %"],boeuf:["barquette de bœuf émincé maigre","barquettes de bœuf émincé"],cabillaud:["dos de cabillaud","dos de cabillaud"],patate:["patate douce","patates douces"]}[k];
+ if(P)return`${q} ${q>1?P[1]:P[0]}`;
+ return`1 boîte de ${nm.replace(/^(\w)/,c=>c.toLowerCase())}`}
+function mealCard(w,di,slot){const x=meal(w,di,slot),lbl=slot==="m"?"Midi":"Soir";
+ const tags=(x.tags||"").split("").filter(t=>TAGB[t]&&t!=="p").map(t=>`<span class="badge ${TAGB[t][0]}">${TAGB[t][1]}</span>`).join("");
+ if(x.plaisir)return `<div class="card meal"><div class="top"><span class="lbl">${lbl}</span><span class="badge n">Plaisir</span></div><div class="t">Repas plaisir</div><p class="note">${x.tip}</p></div>`;
+ const head=`<div class="top"><span class="lbl">${lbl}</span><span class="small mute" style="font-weight:700">${x.isRest?"déjà prêt":x.time}</span></div><div class="t">${x.isRest?"Restes : ":""}${x.t}</div><div class="tags">${x.isRest?`<span class="badge n">Préparé ${DAYN[x.from].toLowerCase()} soir</span>`:""}${x.por>1?`<span class="badge n">2 portions</span>`:""}${tags}</div>`;
+ if(x.isRest)return `<div class="card meal">${head}<p class="note">Réchauffe la portion mise de côté, et un fruit en dessert.</p></div>`;
+ return `<div class="card meal">${head}${x.tip?`<p class="note">${x.tip}</p>`:""}<details class="r" style="border:0;margin-top:4px"><summary>Ingrédients et étapes<span class="chev">›</span></summary><div class="body"><ul class="ing">${x.ing.map(([k,q])=>`<li>${ingLine(k,q)}</li>`).join("")}</ul><ol class="st">${x.st.map(s=>`<li>${s}</li>`).join("")}</ol></div></details></div>`}
+function renderMenus(){const w=curW();
+ $$("#wsel button").forEach(b=>b.classList.toggle("on",b.dataset.w===w));
+ $$("#msel button").forEach(b=>b.classList.toggle("on",b.dataset.m===mView));
+ $("#mrepas").hidden=mView!=="repas";$("#mcourses").hidden=mView!=="courses";
+ const td=dow(new Date());
+ $("#days").innerHTML=DAYN.map((d,i)=>`<button data-d="${i}" class="${i===mDay?"on":""}${i===td?" today":""}">${d.slice(0,3)}<small>${i===td?"auj.":"&nbsp;"}</small></button>`).join("");
+ $("#dayMeals").innerHTML=mealCard(w,mDay,"m")+mealCard(w,mDay,"s");
+ renderCourses()}
+function shopping(w){const tot={};W[w].forEach(dd=>["m","s"].forEach(sl=>{const x=dd[sl];if(x.rest||!x.ing)return;x.ing.forEach(([k,q])=>tot[k]=(tot[k]||0)+q)}));EXTRA.forEach(([k,q])=>tot[k]=(tot[k]||0)+q);return tot}
+const packs=q=>Math.max(1,Math.ceil(q-1e-9));
+function renderCourses(){const w=curW(),tot=shopping(w),got=new Set(S.cart[w]||[]),keys=Object.keys(tot);
+ const done=keys.filter(k=>got.has(k)).length;
+ let h=`<div class="card"><div class="row between"><h2>Courses de la semaine ${w}</h2><span class="small mute" style="font-weight:800">${done}/${keys.length}</span></div><div class="progress"><i style="width:${keys.length?done/keys.length*100:0}%"></i></div><p class="small mute" style="margin-top:8px">Pour 1 personne, midi et soir, 7 jours (repas plaisir non compris). Touche un article quand il est dans le caddie.</p></div><div class="card">`;
+ RAYONS.forEach(r=>{const ks=keys.filter(k=>ING[k][1]===r);if(!ks.length)return;h+=`<div class="rayon">${r}</div>`;
+  ks.forEach(k=>{const q=tot[k],n=packs(q),[nm,,u1,u2]=ING[k],left=n-q>=0.3;
+   h+=`<div class="item ${got.has(k)?"on":""}" data-k="${k}" role="button" tabindex="0"><span class="box"></span><span class="nm">${nm}</span><span class="q">${n} ${n>1?u2:u1}</span></div>`})});
+ h+=`<div class="rayon">Dans tes placards (à vérifier)</div><p class="small" style="margin-top:4px">${PLACARD}</p></div><div class="row"><button class="btn line" id="cartcopy">Copier la liste</button><button class="btn line" id="cartreset">Tout décocher</button></div>`;
+ $("#mcourses").innerHTML=h}
+function listText(w){const tot=shopping(w);return"Courses semaine "+w+"\n\n"+RAYONS.map(r=>{const ks=Object.keys(tot).filter(k=>ING[k][1]===r);if(!ks.length)return"";return r.toUpperCase()+"\n"+ks.map(k=>{const n=packs(tot[k]);return"- "+ING[k][0]+" : "+n+" "+(n>1?ING[k][3]:ING[k][2])}).join("\n")}).filter(Boolean).join("\n\n")}
+$("#wsel").onclick=e=>{const b=e.target.closest("[data-w]");if(!b)return;S.mw=b.dataset.w===autoW()?"":b.dataset.w;save();renderMenus();renderTodayMenu()};
+$("#msel").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;mView=b.dataset.m;renderMenus()};
+$("#days").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;mDay=+b.dataset.d;renderMenus()};
+$("#mcourses").onclick=async e=>{const it=e.target.closest("[data-k]"),w=curW();
+ if(it){const k=it.dataset.k,s=new Set(S.cart[w]||[]);s.has(k)?s.delete(k):s.add(k);S.cart[w]=[...s];save();renderCourses();return}
+ if(e.target.id==="cartreset"){S.cart[w]=[];save();renderCourses();toast("Liste remise à zéro")}
+ if(e.target.id==="cartcopy"){try{await navigator.clipboard.writeText(listText(w));toast("Liste copiée")}catch(x){sheet(`<h2>Ta liste</h2><textarea style="min-height:300px">${esc(listText(w))}</textarea>`)}}};
+function renderTodayMenu(){const w=curW(),di=dow(cur);
+ $("#tmw").textContent="Semaine "+w;
+ $("#tmenu").innerHTML=["m","s"].map(sl=>{const x=meal(w,di,sl);return `<div class="m" data-go="${di}" role="button"><span class="when">${sl==="m"?"Midi":"Soir"}</span><b>${x.plaisir?"Repas plaisir":(x.isRest?"Restes : ":"")+x.t}</b><span class="chev">›</span></div>`}).join("")}
+$("#tmenu").onclick=e=>{const m=e.target.closest("[data-go]");if(!m)return;mDay=+m.dataset.go;mView="repas";go("menus")};
+
+/* ================= CONSEILS ================= */
 const IDEAS={
- flemme:[
-  ["Tartines de sardines","5 min · zéro cuisson",["1 boîte de sardines à l'huile d'olive","Pain complet","Citron, salade en sachet"],["Griller le pain","Écraser les sardines dessus avec un filet de citron","Salade à côté"],"Coche aussi « Poisson gras »"],
-  ["Salade pois chiches-thon","5 min · zéro cuisson",["1 boîte de pois chiches","1 boîte de thon au naturel","Tomates cerises, oignon rouge","Huile de colza, citron"],["Égoutter, couper, mélanger","Vinaigrette colza-citron-moutarde"],"Légumineuses : cochée !"],
-  ["Soupe de poisson + tartine","5 min",["Soupe de poisson (ex. la Belle-Iloise)","Pain complet grillé à l'ail","Un peu de rouille"],["Chauffer la soupe","Pain grillé frotté à l'ail, une cuillère de rouille"],"Saute le gruyère râpé : c'est lui le piège"],
-  ["Œufs + poêlée surgelée","10 min",["Poêlée de légumes nature surgelée","2 œufs","Huile d'olive"],["Poêlée 7 min à la poêle avec une goutte d'huile","Casser les œufs dessus, couvrir 3 min"],""],
-  ["Le combo traiteur malin","0 min",["Taboulé ou salade de lentilles du rayon frais","1 boîte de maquereau au naturel","1 fruit"],["Ouvrir, servir, savourer"],"","salade de lentilles"]],
- four:[
-  ["Saumon et légumes sur une plaque","30 min · 1 plaque",["2 pavés de saumon (frais ou surgelés)","Pommes de terre grenaille","Sachet de légumes à rôtir surgelés","Citron, aneth, huile d'olive"],["Pommes de terre coupées en deux + huile : 15 min à 200 °C","Ajouter légumes + saumon, citron, herbes","Encore 15 min"],"Sauce : yaourt nature + citron + aneth"],
-  ["Poulet, patate douce, pois chiches","35 min · 1 plaque",["Filets ou hauts de cuisse sans peau","2 patates douces","1 boîte de pois chiches","Paprika, cumin, huile d'olive"],["Tout couper en cubes","Huile + épices, bien mélanger","30-35 min à 200 °C"],"Sauce yaourt-ail-citron à côté"],
-  ["Papillote de cabillaud","25 min",["Dos de cabillaud surgelés","Julienne de légumes surgelée","Citron, un trait de vin blanc"],["Légumes + poisson + citron sur du papier cuisson","Fermer en papillote","20 min à 200 °C"],"Zéro vaisselle"],
-  ["Légumes farcis maigres","45 min",["4 tomates ou courgettes","250 g de haché 5 %","1 oignon, ail, herbes","Riz complet"],["Évider les légumes","Farce : haché 5 % + oignon + herbes + un peu de riz","40 min à 180 °C"],"Le classique, version légère"]],
- rapide:[
-  ["Bolognaise moitié lentilles","15 min",["250 g de haché 5 %","1 boîte de lentilles","Coulis de tomate, oignon","Pâtes complètes"],["Faire revenir oignon + viande à l'huile d'olive","Ajouter lentilles + coulis, 8 min","Avec les pâtes complètes"],"Deux cases en une : viande maigre + légumineuses"],
-  ["Poulet à la moutarde","15 min",["Filet de poulet en lanières","Moutarde à l'ancienne","Fromage blanc 0 %","Haricots verts surgelés, riz"],["Poulet doré à l'huile d'olive","Hors du feu : moutarde + fromage blanc","Avec haricots verts et riz"],"L'onctueux sans la crème"],
-  ["Bœuf sauté au basilic","15 min",["Bœuf maigre en lanières","Poivrons surgelés","Sauce soja, ail, basilic","Riz"],["Wok très chaud, un filet d'huile","Bœuf 2 min, poivrons 4 min","Soja + basilic, servir avec le riz"],"Comme ton Nua Thaï, fait maison"],
-  ["Chili sin carne","15 min",["1 boîte de haricots rouges","1 boîte de maïs","Tomates concassées, oignon","Cumin, paprika, riz"],["Oignon à l'huile","Tout le reste, 10 min","Avec du riz"],"Riche en fibres"]],
- matin:[
-  ["Porridge pomme-cannelle","5 min",["40 g de flocons d'avoine","Lait demi-écrémé ou boisson soja","1 pomme râpée, cannelle, quelques noix"],["Cuire avoine + lait 3 min","Pomme, cannelle, noix par-dessus"],"Le champion anti-LDL"],
-  ["Overnight oats","2 min la veille",["Flocons d'avoine","Yaourt nature","Fruits rouges surgelés"],["Tout mélanger dans un bocal le soir","Au frigo, c'est prêt le matin"],""],
-  ["Tartines complètes","3 min",["Pain complet ou seigle","Purée d'amande ou margarine aux stérols","1 fruit"],["Griller, tartiner, croquer"],""]],
- resto:[]};
-let mode="",ideaI=0;
-const mlink=q=>`<a class="btn line" style="margin-top:10px;min-height:42px;font-size:15px" href="https://www.marmiton.org/recettes/recherche.aspx?aqt=${encodeURIComponent(q)}" target="_blank" rel="noopener">Plus de recettes sur Marmiton ↗</a>`;
-function autoMode(){const h=new Date().getHours();return h<10?"matin":h<14?"rapide":"flemme"}
-function renderIdea(){
- if(!mode)mode=autoMode();
- $("#modes").innerHTML=MODES.map(([k,l])=>`<button class="chip ${k===mode?"on":""}" data-m="${k}">${l}</button>`).join("");
- $("#another").style.visibility=mode==="resto"?"hidden":"visible";
- if(mode==="resto"){$("#idea").innerHTML=`<div class="idea"><div class="t">Tu commandes ? Pas de souci.</div><p class="mute">Choisis la cuisine et je te dis quoi prendre.</p><div class="chips" style="margin-top:12px;flex-wrap:wrap">${RESTO.map((r,i)=>`<button class="chip" data-r="${i}" style="background:var(--card)">${r[0]}</button>`).join("")}</div></div>`;return}
- const L=IDEAS[mode],it=L[ideaI%L.length];
- $("#idea").innerHTML=`<div class="idea"><div class="meta">${it[1]}</div><div class="t">${it[0]}</div>${it[4]?`<span class="badge g">${it[4]}</span>`:""}
- <details class="r" style="border:0;margin-top:4px"><summary style="min-height:44px">Ingrédients et étapes<span class="chev">›</span></summary><div class="body"><ul>${it[2].map(x=>`<li>${x}</li>`).join("")}</ul><ol>${it[3].map(x=>`<li>${x}</li>`).join("")}</ol></div></details>${mlink(it[5]||it[0])}</div>`;
-}
-$("#modes").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;ideaI=0;renderIdea()};
-$("#another").onclick=()=>{ideaI++;renderIdea()};
-$("#idea").onclick=e=>{const b=e.target.closest("[data-r]");if(b)restoSheet(+b.dataset.r)};
-
-/* ---------- Resto & livraison ---------- */
+ flemme:[["Tartines de sardines","5 min · zéro cuisson",["1 boîte de sardines à l'huile d'olive","Pain complet","Citron, salade en sachet"],["Griller le pain","Écraser les sardines dessus avec un filet de citron","Salade à côté"]],
+  ["Salade pois chiches-thon","5 min · zéro cuisson",["1 boîte de pois chiches","1 boîte de thon au naturel","Tomates cerises","Huile de colza, citron"],["Égoutter, couper, mélanger","Vinaigrette colza-citron-moutarde"]],
+  ["Soupe de poisson et tartine","5 min",["Soupe de poisson","Pain complet grillé à l'ail","Un peu de rouille"],["Chauffer la soupe","Pain grillé frotté à l'ail, une cuillère de rouille, pas de gruyère"]],
+  ["Œufs et poêlée surgelée","10 min",["Poêlée de légumes nature surgelée","2 œufs","Huile d'olive"],["Poêlée 7 min avec une goutte d'huile","Casser les œufs dessus, couvrir 3 min"]],
+  ["Le combo traiteur","0 min",["Taboulé ou salade de lentilles du rayon frais","1 boîte de maquereau au naturel","1 fruit"],["Ouvrir, servir, savourer"]]],
+ four:[["Saumon et légumes sur une plaque","30 min",["Pavés de saumon","Pommes de terre grenaille","Légumes surgelés à rôtir","Citron, huile d'olive"],["Pommes de terre + huile : 15 min à 200 °C","Ajouter légumes + saumon, citron","Encore 15 min"]],
+  ["Poulet, patate douce, pois chiches","35 min",["Filets de poulet","Patates douces","1 boîte de pois chiches","Paprika, cumin, huile d'olive"],["Tout couper en cubes","Huile + épices","30-35 min à 200 °C"]],
+  ["Papillote de cabillaud","25 min",["Dos de cabillaud surgelés","Julienne de légumes","Citron, vin blanc"],["Légumes + poisson + citron dans du papier cuisson","Fermer","20 min à 200 °C"]],
+  ["Légumes farcis maigres","45 min",["Tomates ou courgettes","Haché 5 %","Oignon, herbes, riz complet"],["Évider les légumes","Farce : haché + oignon + herbes + riz","40 min à 180 °C"]]],
+ rapide:[["Bolognaise moitié lentilles","15 min",["Haché 5 %","1 boîte de lentilles","Coulis de tomate, oignon","Pâtes complètes"],["Oignon + viande à l'huile d'olive","Lentilles + coulis, 8 min","Avec les pâtes"]],
+  ["Poulet à la moutarde","15 min",["Filet de poulet","Moutarde","Fromage blanc 0 %","Haricots verts, riz"],["Poulet doré à l'huile d'olive","Hors du feu : moutarde + fromage blanc"]],
+  ["Bœuf sauté au basilic","15 min",["Bœuf maigre émincé","Poivrons surgelés","Sauce soja, ail, basilic","Riz"],["Wok très chaud, un filet d'huile","Bœuf 2 min, poivrons 4 min","Soja + basilic"]],
+  ["Chili sin carne","15 min",["Haricots rouges","Maïs","Tomates concassées, oignon","Cumin, paprika, riz"],["Oignon à l'huile","Tout le reste, 10 min"]]]};
+const IMODES=[["flemme","Zéro cuisson"],["rapide","15 min"],["four","Au four"]];
+let imode="flemme";
+const mlink=q=>`<a class="btn line" style="min-height:42px;font-size:15px;margin-top:10px" href="https://www.marmiton.org/recettes/recherche.aspx?aqt=${encodeURIComponent(q)}" target="_blank" rel="noopener">D'autres recettes sur Marmiton ↗</a>`;
 const RESTO=[
- ["Ramen / japonais",["Ramen shio, shoyu ou miso (bouillon clair)","Sushi, sashimi, maki","Soupe miso, edamame","Poulet yakitori"],["Ramen tonkotsu ou paitan crémeux","Karaage, tempura, katsu (frits)","Gyozas frits en plus du plat"],"Ne bois pas tout le bouillon, et un chashu ce n'est pas un drame un soir."],
- ["Thaï / asiatique",["Bœuf ou poulet sauté au basilic + riz","Bobun / salade thaï","Wok de légumes et tofu","Soupes claires (pho)"],["Currys au lait de coco (rouge, vert)","Nems, beignets, poulet croustillant","Porc caramélisé gras"],"Le lait de coco est plus saturé que le beurre : c'est LE piège."],
- ["Subway / sandwich",["15 cm, pain complet ou multicéréales","Poulet, dinde ou thon","Tous les légumes","Moutarde ou sauce légère"],["Fromage, bacon, pepperoni","Boulettes, steak & cheese","Cookies et chips"],"Sans fromage, ça ne change presque rien au goût."],
- ["Pizza",["Pizza aux légumes, au thon ou au poulet","Pâte fine","Une salade à côté"],["4 fromages, chorizo, reblochon","Bords fourrés au fromage","Supplément fromage"],"Demande « moins de fromage » : la plupart le font sans souci."],
- ["Burger",["Burger poulet grillé","Steak simple, sans fromage ni bacon","Salade à la place des frites"],["Double cheese, bacon","Poulet pané","Grandes frites + sauces"],"Le meilleur compromis : simple + salade."],
- ["Kebab / grec",["Assiette poulet + crudités + boulgour","Sauce blanche légère ou harissa"],["Viande de broche bœuf/veau (très grasse)","Frites + sauce fromagère","Galette + mayo + samouraï"],"L'assiette au poulet est très correcte."],
- ["Indien",["Tandoori (poulet ou poisson)","Dal (lentilles)","Riz basmati, naan nature"],["Butter chicken, korma (crème, beurre)","Naan fromage, samoussas","Ghee (beurre clarifié)"],"Tout ce qui est « tandoori » est grillé : fonce."],
- ["Crêperie",["Galette jambon-œuf-champignons, sans fromage","Galette saumon-poireaux sans crème","Crêpe sucre-citron ou compote"],["Complète + fromage + beurre généreux","Andouille, raclette","Caramel beurre salé, chantilly"],"Demande « peu de beurre » : en Bretagne, ça se négocie !"],
- ["Brasserie",["Poisson grillé + légumes","Tartare de saumon","Salade composée (sauce à part)"],["Entrecôte, andouillette, confit","Plats en sauce à la crème","Frites + mayonnaise"],"Échange les frites contre des légumes : c'est souvent gratuit."]];
-function restoSheet(i){const[t,g,b,tip]=RESTO[i];sheet(`<h2>${t}</h2><div class="two"><div><h4 style="color:var(--pri)">Fonce</h4><ul>${g.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4 style="color:var(--coral)">Évite</h4><ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul></div></div><p class="alt" style="background:var(--card2)">${tip}</p>`)}
-
-/* ---------- Bien manger ---------- */
-const SWAPS=[
- ["Beurre pour cuire","Huile d'olive","3 fois moins de saturés par cuillère"],
- ["Crème fraîche","Fromage blanc 0 % hors du feu","Même onctuosité"],
- ["Steak haché 15-20 %","Steak haché 5 %","Le même goût en sauce"],
- ["Sauce à la crème","Vin + bouillon + fécule","Garde tes plats en sauce"],
- ["Beurre sur le pain","Purée d'amande ou margarine aux stérols",""],
- ["Fromage râpé","Herbes, ail, citron, poivre","Le goût sans les saturés"],
- ["Charcuterie à l'apéro","Radis, tomates cerises, houmous",""],
- ["Viennoiserie","Pain complet + fruit",""],
- ["Biscuits","Une poignée de noix ou d'amandes",""],
- ["Lait de coco","Yaourt nature ou lait demi-écrémé","Dans les currys"],
- ["Frites","Pommes de terre au four à l'huile d'olive",""],
- ["Légumes frais qui pourrissent","Surgelés nature","Aussi nutritifs, zéro gâchis"]];
-const RECIPES=[
- ["Sauces sans crème",["Au vin : faire réduire vin + bouillon, lier avec 1 c. à café de fécule délayée","À la moutarde : moutarde + fromage blanc 0 % hors du feu","Tomate : coulis + ail + herbes, mijoter 10 min","Yaourt-citron-aneth à froid, pour poissons"]],
- ["Bœuf au vin léger",["Bœuf maigre en cubes saisi à l'huile d'olive","Oignons, carottes, champignons surgelés","Vin rouge + bouillon + thym, 1 h à feu doux","Lier à la fécule, pas de lardons ni de beurre"]],
- ["Saumon au four",["Pavé de saumon (même surgelé)","Huile d'olive, citron, herbes","12-15 min à 200 °C (+5 min si surgelé)","Avec la sauce yaourt-aneth"]],
- ["Lentilles mijotées",["Oignon + carotte à l'huile d'olive","Lentilles en boîte + tomates concassées","Cumin, curcuma, 10 min","Une cuillère de yaourt au service"]],
- ["Poisson en papillote",["Cabillaud ou saumon + julienne surgelée","Citron, un trait de vin blanc","Fermer, 20 min à 200 °C"]]];
-const FOODS=[
- ["Flocons et son d'avoine","g","Fibres qui captent le cholestérol"],["Lentilles, pois chiches, haricots","g","3-4 fois par semaine"],["Légumes (frais, surgelés, conserve)","g","À volonté"],["Fruits, surtout pomme et agrumes","g","Pectine"],["Noix, amandes, noisettes","g","30 g par jour"],["Huiles d'olive et de colza","g","À la place du beurre"],["Sardine, maquereau, saumon, hareng","g","2 fois par semaine"],["Poisson blanc, volaille sans peau","g","Protéines maigres"],["Pain et pâtes complets, riz complet","g",""],["Fromage blanc 0 %, yaourt nature","g",""],["Tofu, soja","g",""],["Soupe de poisson","g","Sans gruyère, un peu de rouille"],
- ["Œufs","a","4 à 6 par semaine"],["Steak haché 5 %, viande rouge maigre","a","2 fois par semaine"],["Fromage","a","30 g par jour max"],["Chocolat noir 70 %","a","1-2 carrés"],["Crevettes, fruits de mer","a","Sans beurre"],["Alcool, vin","a","Le moins possible"],
- ["Beurre, crème fraîche","r",""],["Charcuterie, lardons","r",""],["Steak haché 15-20 %, merguez","r",""],["Viennoiseries, biscuits","r",""],["Fritures, panés","r",""],["Plats préparés à la crème ou au fromage","r",""],["Huile de palme, de coco, lait de coco","r",""],["Fromage fondu, raclette","r",""]];
+ ["Ramen / japonais",["Ramen shio, shoyu ou miso (bouillon clair)","Sushi, sashimi, maki","Soupe miso, edamame","Yakitori"],["Ramen tonkotsu ou paitan crémeux","Karaage, tempura, katsu (frits)","Gyozas frits en plus"],"Ne bois pas tout le bouillon. Un chashu un soir, ce n'est pas un drame."],
+ ["Thaï / asiatique",["Bœuf ou poulet sauté au basilic + riz","Bobun / salade thaï","Wok de légumes et tofu","Pho"],["Currys au lait de coco","Nems, beignets, poulet croustillant","Porc caramélisé"],"Le lait de coco est plus saturé que le beurre : c'est le piège principal."],
+ ["Subway / sandwich",["15 cm, pain complet","Poulet, dinde ou thon","Tous les légumes","Moutarde ou sauce légère"],["Fromage, bacon, pepperoni","Boulettes, steak & cheese","Cookies et chips"],"Sans fromage, ça ne change presque rien au goût."],
+ ["Pizza",["Légumes, thon ou poulet","Pâte fine","Une salade à côté"],["4 fromages, chorizo, reblochon","Bords fourrés","Supplément fromage"],"Demande « moins de fromage » : la plupart des pizzerias le font."],
+ ["Burger",["Burger poulet grillé","Steak simple, sans fromage ni bacon","Salade à la place des frites"],["Double cheese, bacon","Poulet pané","Grandes frites et sauces"],"Le meilleur compromis : un burger simple et une salade."],
+ ["Kebab / grec",["Assiette poulet, crudités, boulgour","Sauce blanche légère ou harissa"],["Viande de broche bœuf-veau","Frites et sauce fromagère","Galette mayo-samouraï"],"L'assiette au poulet est très correcte."],
+ ["Indien",["Tandoori (poulet, poisson)","Dal (lentilles)","Riz basmati, naan nature"],["Butter chicken, korma","Naan fromage, samoussas","Plats au ghee"],"Tout ce qui est « tandoori » est grillé : fonce."],
+ ["Crêperie",["Galette jambon-œuf-champignons, sans fromage","Galette saumon-poireaux","Crêpe sucre-citron ou compote"],["Complète + beurre généreux","Andouille, raclette","Caramel beurre salé, chantilly"],"Demande « peu de beurre » : ça se fait très bien."],
+ ["Brasserie",["Poisson grillé et légumes","Tartare de saumon","Salade composée, sauce à part"],["Entrecôte, andouillette, confit","Plats à la crème","Frites et mayonnaise"],"Échange les frites contre des légumes : c'est souvent sans supplément."]];
+const SWAPS=[["Beurre pour cuire","Huile d'olive","3 fois moins de saturés par cuillère"],["Crème fraîche","Fromage blanc 0 % hors du feu","Même onctuosité"],["Steak haché 15-20 %","Steak haché 5 %","Même goût en sauce"],["Sauce à la crème","Vin + bouillon + fécule","Garde tes plats en sauce"],["Fromage râpé","Herbes, ail, citron, poivre","Le goût sans les saturés"],["Charcuterie à l'apéro","Radis, tomates cerises, houmous",""],["Biscuits","Une poignée de noix ou d'amandes",""],["Lait de coco","Yaourt nature","Dans les currys"],["Frites","Pommes de terre au four à l'huile d'olive",""],["Légumes frais qui s'abîment","Surgelés nature","Aussi nutritifs, zéro gâchis"]];
+const FOODS=[["Lentilles, pois chiches, haricots","g","3 à 4 fois par semaine"],["Légumes (frais, surgelés, conserve)","g","À volonté"],["Fruits","g","À chaque repas"],["Noix, amandes, noisettes","g","Une poignée par jour"],["Huiles d'olive et de colza","g","À la place du beurre"],["Sardine, maquereau, saumon","g","2 fois par semaine"],["Poisson blanc, volaille sans peau","g",""],["Pâtes, riz et pain complets","g",""],["Flocons d'avoine","g","Fibres anti-cholestérol"],["Fromage blanc 0 %, yaourt nature","g",""],["Tofu, soja","g",""],["Soupe de poisson","g","Sans gruyère"],["Œufs","a","4 à 6 par semaine"],["Steak haché 5 %, viande rouge maigre","a","2 fois par semaine"],["Fromage","a","30 g par jour max"],["Chocolat noir 70 %","a","1 à 2 carrés"],["Crevettes, fruits de mer","a","Sans beurre"],["Alcool, vin","a","Le moins possible"],["Beurre, crème fraîche","r",""],["Charcuterie, lardons","r",""],["Steak haché 15-20 %, merguez","r",""],["Viennoiseries, biscuits","r",""],["Fritures, panés","r",""],["Plats préparés à la crème ou au fromage","r",""],["Huile de palme, coco, lait de coco","r",""],["Fromage fondu, raclette","r",""]];
 const TL={g:"Fonce",a:"Modéré",r:"Rarement"};
-let mt="swaps",fq="";
+let mt="idees",fq="";
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const fonceEvite=(g,b)=>`<div class="two"><div><h4 style="color:var(--pri)">Fonce</h4><ul>${g.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4 style="color:var(--coral)">Évite</h4><ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`;
+const foodList=L=>L.length?L.map(([n,t,d])=>`<div class="li"><div class="grow"><b>${n}</b>${d?`<small>${d}</small>`:""}</div><span class="badge ${t}">${TL[t]}</span></div>`).join(""):`<p class="mute" style="padding:12px 0">Pas trouvé : scanne le produit pour un avis précis.</p>`;
 function renderM(){
- $$("#mtabs .chip").forEach(b=>b.classList.toggle("on",b.dataset.t===mt));
- let h="";
- if(mt==="swaps")h=`<h2 style="margin-bottom:6px">Échanges malins</h2><p class="mute small" style="margin-bottom:8px">Ce qui compte, c'est de remplacer, pas de supprimer.</p>`+SWAPS.map(([a,b,c])=>`<div class="swap"><span class="from">${a}</span>${arrow}<span class="to">${b}</span>${c?`<small>${c}</small>`:""}</div>`).join("");
- if(mt==="recettes")h=Object.entries({four:"Au four",rapide:"En 15 minutes",flemme:"Sans cuisiner",matin:"Petit-déj"}).map(([k,l])=>`<h3 style="margin:12px 0 2px">${l}</h3>`+IDEAS[k].map(it=>`<details class="r"><summary>${it[0]}<span class="small mute" style="font-weight:600">${it[1]}</span><span class="chev">›</span></summary><div class="body"><ul>${it[2].map(x=>`<li>${x}</li>`).join("")}</ul><ol>${it[3].map(x=>`<li>${x}</li>`).join("")}</ol>${it[4]?`<span class="badge g">${it[4]}</span>`:""}<div>${mlink(it[5]||it[0])}</div></div></details>`).join("")).join("")+`<h3 style="margin:16px 0 2px">Bases utiles</h3>`+RECIPES.map(([t,l])=>`<details class="r"><summary>${t}<span class="chev">›</span></summary><div class="body"><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`).join("");
- if(mt==="resto")h=`<h2 style="margin-bottom:6px">Resto & livraison</h2><p class="mute small" style="margin-bottom:6px">Un repas plaisir par-ci par-là ne change rien à ton bilan. Voici comment bien choisir.</p>`+RESTO.map((r,i)=>`<details class="r"><summary>${r[0]}<span class="chev">›</span></summary><div class="body"><div class="two"><div><h4 style="color:var(--pri)">Fonce</h4><ul>${r[1].map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4 style="color:var(--coral)">Évite</h4><ul>${r[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></div><p class="alt" style="background:var(--card2)">${r[3]}</p></div></details>`).join("");
- if(mt==="aliments"){const q=norm(fq);const L=FOODS.filter(f=>!q||norm(f[0]+" "+f[2]).includes(q));
-  h=`<input type="search" id="fq" placeholder="Chercher un aliment…" value="${esc(fq)}" style="margin-bottom:8px">`+(L.length?L.map(([n,t,d])=>`<div class="li"><div class="grow"><b>${n}</b>${d?`<small>${d}</small>`:""}</div><span class="badge ${t}">${TL[t]}</span></div>`).join(""):`<p class="mute" style="padding:12px 0">Pas trouvé : scanne le produit pour un avis précis.</p>`)}
- if(mt==="regles")h=`<h2 style="margin-bottom:10px">L'essentiel en 5 points</h2>`+[["Moins de graisses saturées","Beurre, crème, fromage, charcuterie, viandes grasses, coco : c'est le levier n°1 sur le LDL."],["Plus de fibres","Avoine, légumineuses, légumes, fruits : elles captent le cholestérol."],["Les bons gras","Huiles d'olive et colza, noix, poisson gras : on remplace, on ne supprime pas."],["Des portions raisonnables","Une assiette, pas de resservir."],["Bouger un peu chaque jour","30 minutes de marche, ça compte."]].map(([t,d],i)=>`<div class="li"><span class="badge g" style="font-size:15px;min-width:30px;text-align:center">${i+1}</span><div class="grow"><b>${t}</b><small>${d}</small></div></div>`).join("")+`<p class="alt" style="background:var(--card2)">Le LDL réagit en 4 à 6 semaines. Refais une prise de sang après 2-3 mois pour voir l'effet de tes efforts.</p>`;
+ $$("#mtabs .chip").forEach(b=>b.classList.toggle("on",b.dataset.t===mt));let h="";
+ if(mt==="idees")h=`<div class="seg" style="margin-bottom:6px">${IMODES.map(([k,l])=>`<button data-im="${k}" class="${k===imode?"on":""}">${l}</button>`).join("")}</div>`+IDEAS[imode].map(it=>`<details class="r"><summary><span>${it[0]}<span class="small mute" style="display:block;font-weight:600">${it[1]}</span></span><span class="chev">›</span></summary><div class="body"><ul class="ing" style="margin-top:0">${it[2].map(x=>`<li>${x}</li>`).join("")}</ul><ol class="st">${it[3].map(x=>`<li>${x}</li>`).join("")}</ol>${mlink(it[0])}</div></details>`).join("");
+ if(mt==="resto")h=`<p class="mute small" style="margin-bottom:4px">Un repas plaisir de temps en temps ne change rien à ton bilan. Voici comment bien choisir.</p>`+RESTO.map(r=>`<details class="r"><summary>${r[0]}<span class="chev">›</span></summary><div class="body">${fonceEvite(r[1],r[2])}<p class="note">${r[3]}</p></div></details>`).join("");
+ if(mt==="swaps")h=`<p class="mute small" style="margin-bottom:4px">Remplacer plutôt que supprimer.</p>`+SWAPS.map(([a,b,c])=>`<div class="swap"><span class="from">${a}</span>${arrow}<span class="to">${b}</span>${c?`<small>${c}</small>`:""}</div>`).join("");
+ if(mt==="aliments"){const q=norm(fq);h=`<input type="search" id="fq" placeholder="Chercher un aliment…" value="${esc(fq)}" style="margin-bottom:6px"><div id="flist">${foodList(FOODS.filter(f=>!q||norm(f[0]+" "+f[2]).includes(q)))}</div>`}
+ if(mt==="regles")h=[["Moins de graisses saturées","Beurre, crème, fromage, charcuterie, viandes grasses, coco : c'est ce qui compte le plus pour le LDL."],["Plus de fibres","Légumineuses, légumes, fruits, céréales complètes."],["Les bons gras","Huiles d'olive et colza, noix, poisson gras : on remplace, on ne supprime pas."],["Des portions raisonnables","Une assiette, pas de resservir."],["Bouger chaque jour","30 minutes de marche, ça compte."]].map(([t,d],i)=>`<div class="li"><span class="badge g" style="font-size:15px;min-width:30px;text-align:center">${i+1}</span><div class="grow"><b>${t}</b><small>${d}</small></div></div>`).join("")+`<p class="note">Le LDL réagit en 4 à 6 semaines. Une prise de sang après 2 à 3 mois montre l'effet de tes efforts.</p>`;
  $("#mbody").innerHTML=h;
- const f=$("#fq");if(f){f.oninput=()=>{fq=f.value;const p=f.selectionStart;renderM();const g=$("#fq");g.focus();g.setSelectionRange(p,p)}}
-}
+ const f=$("#fq");if(f)f.oninput=()=>{fq=f.value;const q=norm(fq);$("#flist").innerHTML=foodList(FOODS.filter(x=>!q||norm(x[0]+" "+x[2]).includes(q)))}}
 $("#mtabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b){mt=b.dataset.t;renderM()}};
+$("#mbody").addEventListener("click",e=>{const b=e.target.closest("[data-im]");if(b){imode=b.dataset.im;renderM()}});
 
-/* ---------- Analyse produit ---------- */
+/* ================= ANALYSE PRODUIT ================= */
 const BAD=[["huile de palme","huile de palme"],["palmiste","palmiste"],["coprah","coco"],["huile de coco","coco"],["graisse de coco","coco"],["lait de coco","lait de coco"],["beurre","beurre"],["crème","crème"],["saindoux","saindoux"],["suif","suif"],["graisse animale","graisse animale"],["graisse de porc","graisse de porc"],["lardons","lardons"]];
 const GOOD=["avoine","orge","son de","lentille","pois chiche","haricot","fève","soja","noix","amande","noisette","colza","graines de lin","stérols","stanols","psyllium"];
 function analyse(p){
- const n=p.nutriments||{};const g=k=>{const v=n[k+"_100g"];return v===undefined||v===""||v===null?null:+v};
+ const n=p.nutriments||{},g=k=>{const v=n[k+"_100g"];return v===undefined||v===""||v===null?null:+v};
  const fat=g("fat"),sat=g("saturated-fat"),trans=g("trans-fat"),fib=g("fiber"),salt=g("salt"),sug=g("sugars");
- const cats=p.categories_tags||[];const drink=cats.some(c=>c.includes("beverages"))&&!cats.some(c=>c.includes("milks")||c.includes("dairies"));
+ const cats=p.categories_tags||[],drink=cats.some(c=>c.includes("beverages"))&&!cats.some(c=>c.includes("milks")||c.includes("dairies"));
  const ing=(p.ingredients_text_fr||p.ingredients_text||"").toLowerCase();
  let s=0;const r=[];
- if(sat===null)r.push(["q","Graisses saturées non indiquées : regarde l'étiquette (bien sous 1,5 g pour 100 g)"]);
+ if(sat===null)r.push(["q","Graisses saturées non indiquées : regarde l'étiquette (bien si moins de 1,5 g pour 100 g)"]);
  else if(fat!==null&&fat>=40){const pc=Math.round(sat/fat*100);
-  if(pc<=20){s+=1;r.push(["p",`Surtout du bon gras (${pc} % de saturés) ; à doser, c'est calorique`])}
-  else if(pc>40){s-=3;r.push(["m",`Gras majoritairement saturé (${pc} %)`])}else{s-=1;r.push(["m",`Gras moyennement saturé (${pc} %)`])}}
+  if(pc<=20){s+=1;r.push(["p",`Surtout du bon gras (${pc} % de saturés), à doser car calorique`])}
+  else if(pc>40){s-=3;r.push(["m",`Gras surtout saturé (${pc} %)`])}else{s-=1;r.push(["m",`Gras moyennement saturé (${pc} %)`])}}
  else{const hi=drink?2.5:5,lo=drink?.75:1.5;
   if(sat>hi){s-=3;r.push(["m",`Riche en graisses saturées : ${fmt(sat)} g pour 100 g`])}
   else if(sat>lo){s-=1;r.push(["m",`Graisses saturées moyennes : ${fmt(sat)} g pour 100 g`])}
   else{s+=1;r.push(["p",`Peu de graisses saturées : ${fmt(sat)} g pour 100 g`])}}
- if((trans!==null&&trans>.1)||/hydrog[ée]n/.test(ing)){s-=3;r.push(["m","Graisses hydrogénées / trans : à éviter"])}
+ if((trans!==null&&trans>.1)||/hydrog[ée]n/.test(ing)){s-=3;r.push(["m","Graisses hydrogénées : à éviter"])}
  if(fib!==null){if(fib>=6){s+=2;r.push(["p",`Riche en fibres (${fmt(fib)} g)`])}else if(fib>=3){s+=1;r.push(["p",`Source de fibres (${fmt(fib)} g)`])}}
  const bad=[...new Set(BAD.filter(([k])=>ing.includes(k)).map(x=>x[1]))];if(bad.length){s-=1;r.push(["m","Contient : "+bad.join(", ")])}
- const good=[...new Set(GOOD.filter(k=>ing.includes(k)))];if(good.length){s+=1;r.push(["p","Bons ingrédients : "+good.join(", ")])}
+ const good=[...new Set(GOOD.filter(k=>ing.includes(k)))];if(good.length&&s>=0){s+=1;r.push(["p","Bons ingrédients : "+good.join(", ")])}
  if(salt!==null&&salt>1.5){s-=1;r.push(["m",`Très salé (${fmt(salt)} g pour 100 g)`])}
  if(sug!==null&&sug>(drink?11.25:22.5)){s-=1;r.push(["m",`Très sucré (${fmt(sug)} g pour 100 g)`])}
  if(p.nova_group==4){s-=1;r.push(["m","Ultra-transformé"])}
  let v=s>=2?"good":s<=-2?"bad":"mod";if(sat===null&&fat===null)v="unk";
- return{v,r,nut:{fat,sat,fib,salt,sug}};
-}
+ return{v,r,nut:{fat,sat,fib,salt,sug}}}
 const LAB={good:"Bon choix",mod:"Avec modération",bad:"Plutôt à éviter",unk:"Pas assez d'infos"};
 const FACE={good:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="currentColor"/><circle cx="11" cy="13" r="2" fill="#fff"/><circle cx="21" cy="13" r="2" fill="#fff"/><path d="M10 19c3 4 9 4 12 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
  mod:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="currentColor"/><circle cx="11" cy="13" r="2" fill="#fff"/><circle cx="21" cy="13" r="2" fill="#fff"/><path d="M10 21h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>',
  bad:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="currentColor"/><circle cx="11" cy="13" r="2" fill="#fff"/><circle cx="21" cy="13" r="2" fill="#fff"/><path d="M10 23c3-4 9-4 12 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
- unk:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="var(--mute)"/><text x="16" y="22" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Nunito">?</text></svg>'};
+ unk:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#8a968e"/><text x="16" y="22" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">?</text></svg>'};
 function altFor(p,a){if(a.v==="good")return"";const t=((p.product_name_fr||p.product_name||"")+" "+(p.categories_tags||[]).join(" ")).toLowerCase();
- const M=[[/beurre|butter/,"Remplace par de l'huile d'olive pour cuire, de la purée d'amande sur le pain."],[/crème|cream/,"Essaie le fromage blanc 0 % ou le yaourt nature."],[/fromage|cheese/,"Garde-le en petite quantité (30 g), ou choisis un fromage allégé."],[/haché|hache|burger|steak/,"Cherche la version 5 % de matière grasse."],[/saucisson|jambon sec|chorizo|charcut|rillette|pâté|lardon/,"Remplace par du blanc de poulet, du jambon blanc dégraissé ou du thon."],[/biscuit|cookie|gâteau|viennois|croissant|brioche/,"Une poignée de noix ou un fruit fera le même effet en en-cas."],[/pizza|lasagne|gratin|quiche/,"Regarde du côté des plats au poisson ou aux légumineuses, ou fais la version maison légère."],[/chips|apéritif|snack/,"Pour l'apéro : radis, tomates cerises, houmous, amandes."],[/coco/,"Remplace le lait de coco par du yaourt ou du lait demi-écrémé."]];
+ const M=[[/beurre|butter/,"Pour cuire, l'huile d'olive ; sur le pain, la purée d'amande."],[/crème|cream/,"Le fromage blanc 0 % ou le yaourt nature font le même job."],[/fromage|cheese/,"Garde-le en petite quantité (30 g), ou choisis une version allégée."],[/haché|hache|burger|steak/,"Prends la version à 5 % de matière grasse."],[/saucisson|chorizo|charcut|rillette|pâté|lardon/,"Blanc de poulet, jambon blanc dégraissé ou thon à la place."],[/biscuit|cookie|gâteau|viennois|croissant|brioche/,"En en-cas, une poignée de noix ou un fruit."],[/pizza|lasagne|gratin|quiche/,"Un plat au poisson ou aux légumineuses, ou la version maison légère."],[/chips|apéritif|snack/,"Pour l'apéro : radis, tomates cerises, houmous, amandes."],[/coco/,"Remplace le lait de coco par du yaourt nature."]];
  const m=M.find(x=>x[0].test(t));return m?m[1]:""}
 
-/* ---------- Scanner ---------- */
-let qr=null;const say=t=>$("#scanmsg").textContent=t;
-function toCode(txt){txt=String(txt).trim();const m=txt.match(/\/01\/(\d{8,14})/);if(m)return m[1].replace(/^0+(?=\d{13})/,"");const d=txt.replace(/\D/g,"");return d.length>=8?d:null}
-async function stopCam(){if(qr&&qr.isScanning){try{await qr.stop()}catch(e){}}$("#reader").innerHTML="";$("#cam").textContent="Ouvrir la caméra"}
-$("#cam").onclick=async()=>{
- if(typeof Html5Qrcode==="undefined"){say("Le scanner n'a pas pu se charger. Vérifie ta connexion ou tape le code.");return}
- if(qr&&qr.isScanning){stopCam();return}
- qr=qr||new Html5Qrcode("reader");say("Cadre le code-barres dans le rectangle…");$("#cam").textContent="Fermer la caméra";
- try{await qr.start({facingMode:"environment"},{fps:10,qrbox:(w,h)=>({width:Math.min(300,w*.85),height:Math.min(170,h*.6)})},async t=>{const c=toCode(t);if(!c)return;await stopCam();if(navigator.vibrate)try{navigator.vibrate(30)}catch(x){}lookup(c)},()=>{})}
- catch(e){stopCam();say("Caméra inaccessible : autorise-la dans Réglages › Safari › Appareil photo, ou utilise une photo.")}};
-$("#photo").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(typeof Html5Qrcode==="undefined"){say("Scanner indisponible.");return}
- await stopCam();qr=qr||new Html5Qrcode("reader");say("Lecture de la photo…");
- try{const t=await qr.scanFile(f,false);const c=toCode(t);c?lookup(c):say("Code lu mais pas reconnu.")}catch(err){say("Pas de code trouvé. Rapproche-toi, bien net et à plat.")}
- e.target.value=""};
-$("#manual").onsubmit=e=>{e.preventDefault();const c=toCode($("#code").value);c?lookup(c):say("Il faut au moins 8 chiffres.")};
+/* ================= SCANNER (ZXing) ================= */
+let stream=null,scanning=false,reader=null,tick=0;
+const say=t=>$("#scanmsg").textContent=t;
+function zx(){if(!window.ZXing)return false;if(!reader){const Z=window.ZXing,F=Z.BarcodeFormat,h=new Map();h.set(Z.DecodeHintType.POSSIBLE_FORMATS,[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.QR_CODE]);h.set(Z.DecodeHintType.TRY_HARDER,true);reader=new Z.MultiFormatReader();reader.setHints(h)}return true}
+function decodeCanvas(c){try{const Z=window.ZXing;return reader.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText()}catch(e){return null}}
+function toCode(txt){txt=String(txt).trim();const m=txt.match(/\/01\/(\d{8,14})/);if(m)return m[1].replace(/^0+(?=\d{13})/,"");const d=txt.replace(/\D/g,"");return d.length>=8&&d.length<=14?d:null}
+const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+function grab(v,full){const VW=v.videoWidth,VH=v.videoHeight;if(!VW||!VH)return null;let sx=0,sy=0,sw=VW,sh=VH;
+ if(!full){sw=VW*.92;sh=Math.min(VH*.5,sw*.6);sx=(VW-sw)/2;sy=(VH-sh)/2}
+ const sc=Math.min(1,1200/sw);cv.width=Math.round(sw*sc);cv.height=Math.round(sh*sc);cx.drawImage(v,sx,sy,sw,sh,0,0,cv.width,cv.height);return cv}
+async function openCam(){
+ if(!zx()){say("Le module de scan n'a pas chargé. Vérifie ta connexion, ou tape le code à la main.");return}
+ if(!navigator.mediaDevices?.getUserMedia){say("La caméra n'est pas accessible ici. Utilise « Prendre une photo du code ».");return}
+ $("#camview").hidden=false;$("#camhint").textContent="Ouverture de la caméra…";
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}})}
+ catch(e){closeCam();say(e&&e.name==="NotAllowedError"?"Accès à la caméra refusé. Sur iPhone : Réglages › Safari › Caméra › Autoriser, puis réessaie.":"Impossible d'ouvrir la caméra. Essaie « Prendre une photo du code ».");return}
+ const v=$("#vid");v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.muted=true;v.srcObject=stream;
+ try{await v.play()}catch(e){}
+ try{const tr=stream.getVideoTracks()[0],cap=tr.getCapabilities?.();if(cap?.focusMode?.includes("continuous"))await tr.applyConstraints({advanced:[{focusMode:"continuous"}]})}catch(e){}
+ $("#camhint").textContent="Place le code-barres dans le cadre, à 15 cm environ";
+ scanning=true;tick=0;setTimeout(loop,250)}
+function loop(){if(!scanning)return;const v=$("#vid");
+ if(v.readyState>=2&&v.videoWidth){const c=grab(v,tick%3===2);tick++;if(c){const t=decodeCanvas(c),code=t&&toCode(t);if(code){closeCam();lookup(code);return}}
+  if(tick===60)$("#camhint").textContent="Rapproche ou éloigne un peu, bien à plat, avec de la lumière"}
+ setTimeout(loop,80)}
+function closeCam(){scanning=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const v=$("#vid");try{v.pause()}catch(e){}v.srcObject=null;$("#camview").hidden=true}
+$("#cam").onclick=openCam;$("#camx").onclick=closeCam;
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&scanning)closeCam()});
+$("#photo").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!zx()){say("Module de scan indisponible.");return}
+ say("Lecture de la photo…");
+ try{const url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();
+  let code=null;for(const max of [1400,900,2200]){const sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));cv.width=Math.round(img.naturalWidth*sc);cv.height=Math.round(img.naturalHeight*sc);cx.drawImage(img,0,0,cv.width,cv.height);const t=decodeCanvas(cv);code=t&&toCode(t);if(code)break}
+  URL.revokeObjectURL(url);code?lookup(code):say("Pas de code trouvé. Prends la photo bien à plat, nette et assez près.")}
+ catch(err){say("Impossible de lire cette photo.")}};
+$("#manual").onsubmit=e=>{e.preventDefault();$("#code").blur();const c=toCode($("#code").value);c?lookup(c):say("Il faut entre 8 et 14 chiffres.")};
+const show=()=>setTimeout(()=>$("#result").scrollIntoView({behavior:"smooth",block:"start"}),60);
 async function lookup(code){
- say("Je cherche le produit…");$("#result").innerHTML="";
- try{const f="product_name,product_name_fr,brands,quantity,nutriments,ingredients_text_fr,ingredients_text,nova_group,nutriscore_grade,categories_tags,image_front_small_url";
+ if($("#v-scan").hidden)go("scan");
+ say("Je cherche le produit "+code+"…");$("#result").innerHTML="";
+ try{const f="product_name,product_name_fr,brands,quantity,nutriments,ingredients_text_fr,ingredients_text,nova_group,categories_tags,image_front_small_url";
   const j=await(await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=${f}&lc=fr`)).json();
-  if(j.status!==1||!j.product){say("");$("#result").innerHTML=`<div class="verdict unk"><div class="lab">${FACE.unk}Produit inconnu</div><p style="margin-top:10px">Ce code n'est pas encore dans la base. Regarde sur l'étiquette la ligne « dont acides gras saturés » : moins de 1,5 g pour 100 g c'est bien, plus de 5 g c'est à éviter.</p></div>`;return}
+  if(j.status!==1||!j.product){say("");$("#result").innerHTML=`<div class="verdict unk"><div class="lab">${FACE.unk}Produit inconnu</div><p style="margin-top:10px">Le code ${esc(code)} n'est pas encore dans la base. Regarde sur l'étiquette la ligne « dont acides gras saturés » : moins de 1,5 g pour 100 g c'est bien, plus de 5 g c'est à éviter.</p></div>`;show();return}
   const p=j.product,a=analyse(p),name=p.product_name_fr||p.product_name||"Produit sans nom";
   S.scans=[{code,name,brand:p.brands||"",v:a.v,date:iso(new Date())},...S.scans.filter(x=>x.code!==code)].slice(0,100);save();renderHist();
-  say("");showRes(code,p,name,a)}
+  say("");showRes(p,name,a)}
  catch(e){say("Pas de connexion à la base de produits. Réessaie dans un instant.")}}
-function showRes(code,p,name,a){const N=a.nut,cell=(l,v)=>`<div>${l}<b>${v===null?"—":fmt(v)+" g"}</b></div>`,alt=altFor(p,a);
+function showRes(p,name,a){const N=a.nut,cell=(l,v)=>`<div>${l}<b>${v===null?"—":fmt(v)+" g"}</b></div>`,alt=altFor(p,a);
  $("#result").innerHTML=`<div class="verdict ${a.v}"><div class="lab">${FACE[a.v]}${LAB[a.v]}</div>
  <div class="prod">${p.image_front_small_url?`<img src="${esc(p.image_front_small_url)}" alt="">`:""}<div><b>${esc(name)}</b><div class="small mute">${esc(p.brands||"")} ${esc(p.quantity||"")}</div></div></div>
- <ul class="reasons">${a.r.map(([t,x])=>`<li class="${t}">${esc(x)}</li>`).join("")}</ul>
- ${alt?`<div class="alt"><b>Idée :</b> ${alt}</div>`:""}
+ <ul class="reasons">${a.r.map(([t,x])=>`<li class="${t}">${esc(x)}</li>`).join("")}</ul>${alt?`<div class="alt"><b>Idée :</b> ${alt}</div>`:""}
  <div class="nut">${cell("Saturés",N.sat)}${cell("Lipides",N.fat)}${cell("Fibres",N.fib)}${cell("Sel",N.salt)}${cell("Sucres",N.sug)}</div>
- <p class="small mute" style="margin-top:10px">Pour 100 g · données Open Food Facts</p></div>`;
- $("#result").scrollIntoView({behavior:"smooth",block:"start"})}
+ <p class="small mute" style="margin-top:10px">Pour 100 g · données Open Food Facts</p></div>`;show()}
 function renderHist(){$("#nscan").textContent=S.scans.length?S.scans.length+" produit"+(S.scans.length>1?"s":""):"";
- $("#hist").innerHTML=S.scans.length?S.scans.slice(0,30).map(x=>`<div class="li" data-c="${esc(x.code)}" style="cursor:pointer"><span class="dot ${x.v}"></span><div class="grow"><b>${esc(x.name)}</b><small>${esc(x.brand)}</small></div><span class="small mute">${LAB[x.v]}</span></div>`).join(""):`<p class="mute" style="padding:8px 0">Ton premier scan apparaîtra ici.</p>`}
-$("#hist").onclick=e=>{const h=e.target.closest("[data-c]");if(h){window.scrollTo(0,0);lookup(h.dataset.c)}};
+ $("#hist").innerHTML=S.scans.length?S.scans.slice(0,30).map(x=>`<div class="li" data-c="${esc(x.code)}" role="button" style="cursor:pointer"><span class="dot ${x.v}"></span><div class="grow"><b>${esc(x.name)}</b><small>${esc(x.brand)}${x.brand?" · ":""}${LAB[x.v]}</small></div><span class="chev">›</span></div>`).join(""):`<p class="mute" style="padding:6px 0">Ton premier scan apparaîtra ici.</p>`}
+$("#hist").onclick=e=>{const h=e.target.closest("[data-c]");if(h)lookup(h.dataset.c)};
 
-/* ---------- Suivi ---------- */
+/* ================= SUIVI ================= */
 const num=v=>{v=String(v).replace(",",".").trim();return v===""||isNaN(+v)?null:+v};
 const LS=()=>[...(S.labs||[])].sort((a,b)=>a.d<b.d?-1:1);
 const dfr=k=>parse(k).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"});
-function renderLabs(){const L=LS(),last=L[L.length-1],first=L[0];
- $("#kpis").innerHTML=last?`<div class="kpi"><span>Dernier LDL</span><b>${last.ldl!=null?fmt(last.ldl,2):"—"} g/L</b><span>${dfr(last.d)}</span></div><div class="kpi"><span>Repère du labo</span><b>&lt; 1,60</b><span>g/L</span></div>${L.length>1&&last.ldl!=null&&first.ldl!=null?`<div class="kpi"><span>Depuis le début</span><b style="color:${last.ldl<=first.ldl?"var(--pri)":"var(--coral)"}">${last.ldl<=first.ldl?"−":"+"}${fmt(Math.abs(last.ldl-first.ldl),2)}</b><span>g/L</span></div>`:""}`:`<p class="mute">Ajoute ta première prise de sang pour suivre ton LDL.</p>`;
+function renderLabs(){const L=LS(),wl=L.filter(x=>x.ldl!=null),last=wl[wl.length-1],first=wl[0];
+ $("#kpis").innerHTML=last?`<div class="kpi"><span>Dernier</span><b>${fmt(last.ldl,2)}</b><span>${dfr(last.d)}</span></div><div class="kpi"><span>Repère labo</span><b>&lt; 1,60</b><span>g/L</span></div><div class="kpi"><span>Évolution</span><b style="color:${wl.length<2?"var(--ink)":last.ldl<=first.ldl?"var(--pri)":"var(--coral)"}">${wl.length<2?"—":(last.ldl<=first.ldl?"−":"+")+fmt(Math.abs(last.ldl-first.ldl),2)}</b><span>${wl.length<2?"1 seule mesure":"depuis "+parse(first.d).toLocaleDateString("fr-FR",{month:"short",year:"numeric"})}</span></div>`:`<p class="mute" style="grid-column:1/-1">Ajoute ta première prise de sang pour suivre ton LDL.</p>`;
  $("#labs").innerHTML=L.slice().reverse().map(x=>`<div class="li"><div class="grow"><b>${dfr(x.d)}</b><small>LDL ${x.ldl!=null?fmt(x.ldl,2):"—"} · total ${x.ct!=null?fmt(x.ct,2):"—"} · HDL ${x.hdl!=null?fmt(x.hdl,2):"—"} · TG ${x.tg!=null?fmt(x.tg,2):"—"}</small></div><button class="chip" data-del="${esc(x.d)}" aria-label="Supprimer">✕</button></div>`).join("");
  drawLDL();renderNext()}
 function drawLDL(){const s=$("#ldlsvg"),fig=$("#ldlfig"),L=LS().filter(x=>x.ldl!=null);fig.style.display=L.length?"block":"none";if(!L.length)return;
- const W=s.clientWidth||320,H=s.clientHeight||190,pl=34,pr=16,pt=14,pb=26,max=Math.max(2.4,...L.map(x=>x.ldl))+.1,min=.6;
+ const W=s.clientWidth||320,H=s.clientHeight||180,pl=30,pr=14,pt=22,pb=24,max=Math.max(2.4,...L.map(x=>x.ldl))+.1,min=.6;
  const t0=parse(L[0].d).getTime(),t1=Math.max(parse(L[L.length-1].d).getTime(),t0+864e5*30);
  const X=d=>L.length===1?(pl+W-pr)/2:pl+(parse(d).getTime()-t0)/(t1-t0)*(W-pl-pr),Y=v=>pt+(max-v)/(max-min)*(H-pt-pb);
- let h=`<rect x="${pl}" y="${Y(1.6)}" width="${W-pl-pr}" height="${Y(min)-Y(1.6)}" fill="var(--priSoft)" rx="6"/>`;
+ const anc=i=>L.length>1&&i===0?"start":L.length>1&&i===L.length-1?"end":"middle";
+ let h=`<rect x="${pl}" y="${Y(1.6)}" width="${W-pl-pr}" height="${Y(min)-Y(1.6)}" fill="var(--priSoft)" rx="8"/>`;
  [1,1.6,2.2].forEach(v=>{h+=`<text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)" font-weight="700">${fmt(v)}</text>`});
- h+=`<text x="${W-pr-6}" y="${Y(1.6)+16}" text-anchor="end" font-size="11" fill="var(--pri)" font-weight="800">zone visée</text>`;
- h+=`<polyline points="${L.map(x=>X(x.d)+","+Y(x.ldl)).join(" ")}" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
- L.forEach((x,i)=>{const cx=X(x.d),cy=Y(x.ldl),c=x.ldl<1.6?"var(--pri)":"var(--coral)";h+=`<circle cx="${cx}" cy="${cy}" r="6" fill="${c}" stroke="var(--card)" stroke-width="2.5"/><text x="${cx}" y="${cy-12}" text-anchor="${i===0&&L.length>1?"start":i===L.length-1&&L.length>1?"end":"middle"}" font-size="12.5" font-weight="900" fill="var(--ink)">${fmt(x.ldl,2)}</text>`;
-  if(W>420||i===0||i===L.length-1)h+=`<text x="${cx}" y="${H-6}" text-anchor="${i===0&&L.length>1?"start":i===L.length-1&&L.length>1?"end":"middle"}" font-size="11" fill="var(--mute)" font-weight="700">${parse(x.d).toLocaleDateString("fr-FR",{month:"short",year:"2-digit"})}</text>`});
+ h+=`<text x="${W-pr-8}" y="${Y(min)-8}" text-anchor="end" font-size="11" fill="var(--pri)" font-weight="800">zone visée</text>`;
+ if(L.length>1)h+=`<polyline points="${L.map(x=>X(x.d)+","+Y(x.ldl)).join(" ")}" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+ L.forEach((x,i)=>{const px=X(x.d),py=Y(x.ldl),c=x.ldl<1.6?"var(--pri)":"var(--coral)";h+=`<circle cx="${px}" cy="${py}" r="6" fill="${c}" stroke="var(--card)" stroke-width="2.5"/><text x="${px}" y="${py-11}" text-anchor="${anc(i)}" font-size="12.5" font-weight="900" fill="var(--ink)">${fmt(x.ldl,2)}</text>`;
+  if(W>420||i===0||i===L.length-1)h+=`<text x="${px}" y="${H-4}" text-anchor="${anc(i)}" font-size="11" fill="var(--mute)" font-weight="700">${parse(x.d).toLocaleDateString("fr-FR",{month:"short",year:"2-digit"})}</text>`});
  s.innerHTML=h}
 const ro=new ResizeObserver(()=>drawLDL());ro.observe($("#ldlfig"));
 function renderNext(){const L=LS();let nx=S.next;if(!nx&&L.length){const d=parse(L[L.length-1].d);d.setDate(d.getDate()+90);nx=iso(d)}
- $("#nextDate").value=nx||"";if(!nx){$("#nextTxt").textContent="À planifier";$("#nextSub").textContent="Choisis une date";return}
+ $("#nextDate").value=nx||"";if(!nx){$("#nextTxt").textContent="À planifier";$("#nextSub").textContent="Ajoute une prise de sang ou choisis une date";return}
  const days=Math.round((parse(nx)-parse(iso(new Date())))/864e5);
- $("#nextTxt").textContent=days>0?`Dans ${days} jour${days>1?"s":""}`:days===0?"C'est aujourd'hui":"Date passée";
- $("#nextSub").textContent=days>=0?"Le "+dfr(nx)+" · de quoi voir l'effet de tes efforts":"Ajoute tes résultats ou choisis une nouvelle date"}
+ $("#nextTxt").textContent=days>0?`Dans ${days} jour${days>1?"s":""}`:days===0?"C'est aujourd'hui":"Date dépassée";
+ $("#nextSub").textContent=days>=0?"Le "+dfr(nx)+(S.next?"":", 3 mois après la dernière"):"Ajoute tes résultats ou choisis une nouvelle date"}
 $("#nextDate").onchange=e=>{S.next=e.target.value;save();renderNext()};
 $("#labs").onclick=e=>{const d=e.target.dataset.del;if(!d)return;S.labs=S.labs.filter(x=>x.d!==d);save();renderLabs()};
-$("#l-date").value=iso(new Date());
-$("#labf").onsubmit=e=>{e.preventDefault();const d=$("#l-date").value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const ldl=num($("#l-ldl").value);if(ldl===null){toast("Indique au moins le LDL");return}
+$("#labf").onsubmit=e=>{e.preventDefault();const d=$("#l-date").value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){toast("Choisis une date");return}const ldl=num($("#l-ldl").value);if(ldl===null){toast("Indique au moins le LDL");return}
  S.labs=[...(S.labs||[]).filter(x=>x.d!==d),{d,ldl,ct:num($("#l-ct").value),hdl:num($("#l-hdl").value),tg:num($("#l-tg").value)}];
  if(S.next&&S.next<=d)S.next="";save();e.target.reset();$("#l-date").value=iso(new Date());renderLabs();toast("Prise de sang enregistrée")};
-function renderGrid(){const t=new Date(),out=[];let held=0;for(let i=29;i>=0;i--){const d=new Date(t);d.setDate(t.getDate()-i);const n=cnt(iso(d));if(n>=6)held++;out.push(`<i class="${n>=6?"l2":n>0?"l1":""} ${i===0?"today":""}" title="${iso(d)} : ${n}/8"></i>`)}
+const WK=[["fish","Poisson gras",2,"min","#3b8fd9","#d8ecff"],["legw","Légumineuses",4,"min","#b5653a","#f3e6da"],["red","Viande rouge",2,"max","#d9534f","#fde1df"],["oeuf","Œufs",6,"max","#e0a020","#fff3cf"],["fun","Repas plaisir",2,"max","#9b59b6","#efe3f6"]];
+const WKI={fish:IC.fish,legw:IC.legum,red:IC.viande,oeuf:IC.oeuf,fun:IC.fun};
+const wkDays=()=>{const d=new Date();d.setDate(d.getDate()-dow(d));return[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return iso(x)})};
+const wkVal=(k,id)=>{const d=S.days[k];if(!d)return 0;if(id==="fish"&&d.fish&&!d.w?.fish)return 1;return d.w?.[id]||0};
+const wkSum=id=>wkDays().reduce((a,k)=>a+wkVal(k,id),0);
+function renderWeek(){const k=iso(new Date());$("#wk").innerHTML=WK.map(([id,t,goal,kind,col,bg])=>{const n=wkSum(id),today=wkVal(k,id);
+ const bars=[...Array(Math.max(goal,n))].map((_,i)=>`<i class="${i<n?(kind==="max"&&i>=goal?"over":"on"):""}"></i>`).join("");
+ const sub=kind==="min"?(n>=goal?"Objectif atteint":`${n} sur ${goal} minimum`):(n>goal?`${n} : un peu trop cette semaine`:`${n} sur ${goal} maximum`);
+ return `<div class="wk" style="--c:${col}"><span class="ic" style="background:${bg}">${WKI[id]}</span><div class="grow"><b>${t}</b><small>${sub}</small><div class="bar">${bars}</div></div><div class="step"><button data-wm="${id}" aria-label="Retirer">−</button><b>${today}</b><button data-wp="${id}" aria-label="Ajouter">+</button></div></div>`}).join("")}
+$("#wk").onclick=e=>{const b=e.target.closest("[data-wp],[data-wm]");if(!b)return;const plus=!!b.dataset.wp,id=b.dataset.wp||b.dataset.wm,k=iso(new Date()),d=day(k);
+ d.w=d.w||{};d.w[id]=Math.max(0,Math.min(5,wkVal(k,id)+(plus?1:-1)));if(id==="fish")d.fish=d.w.fish>0;save();renderWeek();
+ const w=WK.find(x=>x[0]===id),n=wkSum(id);if(plus&&w[3]==="min"&&n===w[2])toast(w[1]+" : objectif atteint");else if(plus&&w[3]==="max"&&n>w[2])toast("On lève le pied le reste de la semaine")};
+function renderGrid(){const t=new Date(),out=[];let held=0;for(let i=29;i>=0;i--){const d=new Date(t);d.setDate(t.getDate()-i);const n=cnt(iso(d));if(n>=6)held++;out.push(`<i class="${n>=6?"l2":n>0?"l1":""}${i===0?" today":""}"></i>`)}
  $("#grid").innerHTML=out.join("");$("#rate").textContent=`${held} jour${held>1?"s":""} tenu${held>1?"s":""}`}
-$("#name").value=S.name||"";$("#name").onchange=e=>{S.name=e.target.value.trim().slice(0,30);save();renderDay();toast("C'est noté")};
+$("#name").onchange=e=>{S.name=e.target.value.trim().slice(0,30);save();renderDay();toast("C'est noté")};
 $("#copy").onclick=async()=>{$("#backup").value=JSON.stringify(S);try{await navigator.clipboard.writeText($("#backup").value);toast("Sauvegarde copiée")}catch(e){$("#backup").select();toast("Sélectionnée : copie-la")}};
-$("#restore").onclick=()=>{try{const o=JSON.parse($("#backup").value);if(!o.days)throw 0;S=Object.assign({days:{},scans:[],labs:[],name:"",next:""},o);save();renderAll();toast("Données restaurées")}catch(e){toast("Texte de sauvegarde invalide")}};
+$("#restore").onclick=()=>{try{const o=JSON.parse($("#backup").value);if(!o.days)throw 0;S=Object.assign(JSON.parse(JSON.stringify(DEF)),o);save();renderAll();toast("Données restaurées")}catch(e){toast("Texte de sauvegarde invalide")}};
 
-/* ---------- Navigation ---------- */
+/* ================= NAVIGATION ================= */
 function go(v){$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$$("main section").forEach(s=>s.hidden=s.id!=="v-"+v);
- if(v!=="scan")stopCam();if(v==="suivi"){renderGrid();renderLabs()}if(v==="jour"){cur=new Date();renderDay()}window.scrollTo(0,0)}
+ if(v!=="scan"&&scanning)closeCam();if(v==="jour"){cur=new Date();renderDay()}if(v==="menus")renderMenus();if(v==="suivi"){renderLabs();renderWeek();renderGrid()}window.scrollTo(0,0)}
 $("nav").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)go(b.dataset.v)};
-function renderAll(){renderDay();renderIdea();renderM();renderHist();renderGrid();renderLabs();$("#name").value=S.name||""}
+function renderAll(){renderDay();renderMenus();renderM();renderHist();renderLabs();renderWeek();renderGrid();$("#name").value=S.name||"";$("#l-date").value=iso(new Date())}
 renderAll();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("#v-jour").hidden){cur=new Date();renderDay()}});
 }
