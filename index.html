@@ -10,6 +10,9 @@
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111714" media="(prefers-color-scheme: dark)">
 <title>Cœur léger</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -28,6 +31,7 @@
 --shadow:light-dark(0 1px 2px rgba(20,40,30,.05),0 4px 14px rgba(20,40,30,.05),none)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
@@ -207,6 +211,13 @@ details.r .body{padding:0 0 14px}
 textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:10px}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
 .form .full{grid-column:1/-1}
+.results .li{cursor:pointer}
+.results img{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
+.addrow{display:flex;gap:8px;margin-top:12px}
+.item .del{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--mute);font-weight:900}
+.welcome .big{width:72px;height:72px;border-radius:22px;overflow:hidden;margin:4px 0 14px}
+.welcome .big img{width:100%;height:100%}
+.welcome ul{padding-left:20px;margin:8px 0 14px}.welcome li{margin:4px 0}
 /* feuille + toast */
 .back{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 .back.on{opacity:1;pointer-events:auto}
@@ -291,6 +302,15 @@ textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;border-radi
   </form>
   <div id="scanmsg" class="small mute" style="margin-top:10px;min-height:20px"></div>
  </div>
+ <div class="card">
+  <h2>Chercher par nom</h2>
+  <p class="small mute" style="margin-top:4px">Pour comparer avant d'acheter, sans le produit sous la main.</p>
+  <form id="nsearch" class="row" style="margin-top:10px;flex-wrap:nowrap;gap:8px">
+   <input type="search" id="nq" placeholder="Ex. : steak haché, soupe de poisson…" autocomplete="off">
+   <button class="btn soft" type="submit" style="flex:none;padding:0 18px">Chercher</button>
+  </form>
+  <div id="nres" class="results" style="margin-top:6px"></div>
+ </div>
  <div id="result"></div>
  <div class="card"><div class="row between"><h2>Déjà scannés</h2><span class="small mute" id="nscan"></span></div><div id="hist" style="margin-top:4px"></div></div>
 </section>
@@ -372,9 +392,9 @@ textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;border-radi
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY="chol.v1";
-const DEF={days:{},scans:[],labs:[],name:"",next:"",mw:"",cart:{A:[],B:[]}};
+const DEF={days:{},scans:[],labs:[],name:"",next:"",mw:"",cart:{A:[],B:[]},extra:{A:[],B:[]},onb:0};
 let S=JSON.parse(JSON.stringify(DEF));
-try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"));S.cart=Object.assign({A:[],B:[]},S.cart||{})}catch(e){}
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"));S.cart=Object.assign({A:[],B:[]},S.cart||{});S.extra=Object.assign({A:[],B:[]},S.extra||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const iso=d=>{const z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())};
 const parse=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
@@ -383,7 +403,7 @@ const fmt=(x,n=1)=>(Math.round(x*10**n)/10**n).toString().replace(".",",");
 const dow=d=>(d.getDay()+6)%7;
 let tt;const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2300)};
 function sheet(h){$("#sheetc").innerHTML=h;$("#sheet").scrollTop=0;$("#sheet").classList.add("on");$("#back").classList.add("on")}
-const closeSheet=()=>{$("#sheet").classList.remove("on");$("#back").classList.remove("on")};
+const closeSheet=()=>{$("#sheet").classList.remove("on");$("#back").classList.remove("on");setTimeout(()=>$("#sheetx").hidden=false,300)};
 $("#back").onclick=closeSheet;$("#sheetx").onclick=closeSheet;
 
 /* ================= HABITUDES ================= */
@@ -571,14 +591,20 @@ function renderCourses(){const w=curW(),tot=shopping(w),got=new Set(S.cart[w]||[
  RAYONS.forEach(r=>{const ks=keys.filter(k=>ING[k][1]===r);if(!ks.length)return;h+=`<div class="rayon">${r}</div>`;
   ks.forEach(k=>{const q=tot[k],n=packs(q),[nm,,u1,u2]=ING[k],left=n-q>=0.3;
    h+=`<div class="item ${got.has(k)?"on":""}" data-k="${k}" role="button" tabindex="0"><span class="box"></span><span class="nm">${nm}</span><span class="q">${n} ${n>1?u2:u1}</span></div>`})});
+ const ex=S.extra[w]||[];
+ h+=`<div class="rayon">Mes ajouts</div>`+ex.map((x,i)=>`<div class="item ${x.on?"on":""}" data-x="${i}" role="button"><span class="box"></span><span class="nm">${esc(x.t)}</span><button class="del" data-xd="${i}" aria-label="Retirer">✕</button></div>`).join("")+`<form class="addrow" id="addx"><input type="text" id="xt" placeholder="Ajouter un article (lessive, café…)" autocomplete="off"><button class="btn soft" type="submit" style="flex:none;padding:0 18px">+</button></form>`;
  h+=`<div class="rayon">Dans tes placards (à vérifier)</div><p class="small" style="margin-top:4px">${PLACARD}</p></div><div class="row"><button class="btn line" id="cartcopy">Copier la liste</button><button class="btn line" id="cartreset">Tout décocher</button></div>`;
  $("#mcourses").innerHTML=h}
-function listText(w){const tot=shopping(w);return"Courses semaine "+w+"\n\n"+RAYONS.map(r=>{const ks=Object.keys(tot).filter(k=>ING[k][1]===r);if(!ks.length)return"";return r.toUpperCase()+"\n"+ks.map(k=>{const n=packs(tot[k]);return"- "+ING[k][0]+" : "+n+" "+(n>1?ING[k][3]:ING[k][2])}).join("\n")}).filter(Boolean).join("\n\n")}
+function listText(w){const tot=shopping(w);return"Courses semaine "+w+"\n\n"+RAYONS.map(r=>{const ks=Object.keys(tot).filter(k=>ING[k][1]===r);if(!ks.length)return"";return r.toUpperCase()+"\n"+ks.map(k=>{const n=packs(tot[k]);return"- "+ING[k][0]+" : "+n+" "+(n>1?ING[k][3]:ING[k][2])}).join("\n")}).filter(Boolean).join("\n\n")+((S.extra[w]||[]).length?"\n\nMES AJOUTS\n"+S.extra[w].map(x=>"- "+x.t).join("\n"):"")}
 $("#wsel").onclick=e=>{const b=e.target.closest("[data-w]");if(!b)return;S.mw=b.dataset.w===autoW()?"":b.dataset.w;save();renderMenus();renderTodayMenu()};
 $("#msel").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;mView=b.dataset.m;renderMenus()};
 $("#days").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;mDay=+b.dataset.d;renderMenus()};
+$("#mcourses").addEventListener("submit",e=>{if(e.target.id!=="addx")return;e.preventDefault();const t=$("#xt").value.trim();if(!t)return;const w=curW();S.extra[w].push({t:t.slice(0,60),on:false});save();renderCourses();setTimeout(()=>$("#xt")?.focus(),0)});
 $("#mcourses").onclick=async e=>{const it=e.target.closest("[data-k]"),w=curW();
- if(it){const k=it.dataset.k,s=new Set(S.cart[w]||[]);s.has(k)?s.delete(k):s.add(k);S.cart[w]=[...s];save();renderCourses();return}
+ const xd=e.target.closest("[data-xd]");if(xd){S.extra[w].splice(+xd.dataset.xd,1);save();renderCourses();return}
+ const xi=e.target.closest("[data-x]");if(xi){const o=S.extra[w][+xi.dataset.x];o.on=!o.on;save();renderCourses();return}
+ if(it){const k=it.dataset.k,s=new Set(S.cart[w]||[]);s.has(k)?s.delete(k):s.add(k);S.cart[w]=[...s];save();renderCourses();
+  if(Object.keys(shopping(w)).every(x=>S.cart[w].includes(x)))toast("Caddie complet, bravo !");return}
  if(e.target.id==="cartreset"){S.cart[w]=[];save();renderCourses();toast("Liste remise à zéro")}
  if(e.target.id==="cartcopy"){try{await navigator.clipboard.writeText(listText(w));toast("Liste copiée")}catch(x){sheet(`<h2>Ta liste</h2><textarea style="min-height:300px">${esc(listText(w))}</textarea>`)}}};
 function renderTodayMenu(){const w=curW(),di=dow(cur);
@@ -658,6 +684,8 @@ function analyse(p){
  if(salt!==null&&salt>1.5){s-=1;r.push(["m",`Très salé (${fmt(salt)} g pour 100 g)`])}
  if(sug!==null&&sug>(drink?11.25:22.5)){s-=1;r.push(["m",`Très sucré (${fmt(sug)} g pour 100 g)`])}
  if(p.nova_group==4){s-=1;r.push(["m","Ultra-transformé"])}
+ const nm=((p.product_name_fr||p.product_name||"")+" "+cats.join(" ")).toLowerCase();
+ if(/hach|steak|minced|ground-beef/.test(nm)&&fat!==null&&fat<=5){s+=3;r.push(["p","Version maigre (5 % de matière grasse) : le bon choix en viande hachée"])}
  let v=s>=2?"good":s<=-2?"bad":"mod";if(sat===null&&fat===null)v="unk";
  return{v,r,nut:{fat,sat,fib,salt,sug}}}
 const LAB={good:"Bon choix",mod:"Avec modération",bad:"Plutôt à éviter",unk:"Pas assez d'infos"};
@@ -704,6 +732,17 @@ $("#photo").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f
   URL.revokeObjectURL(url);code?lookup(code):say("Pas de code trouvé. Prends la photo bien à plat, nette et assez près.")}
  catch(err){say("Impossible de lire cette photo.")}};
 $("#manual").onsubmit=e=>{e.preventDefault();$("#code").blur();const c=toCode($("#code").value);c?lookup(c):say("Il faut entre 8 et 14 chiffres.")};
+$("#nsearch").onsubmit=async e=>{e.preventDefault();const q=$("#nq").value.trim();$("#nq").blur();if(q.length<2)return;
+ $("#nres").innerHTML=`<p class="mute small" style="padding:8px 0">Recherche…</p>`;
+ try{const f="code,product_name_fr,product_name,brands,quantity,nutriments,ingredients_text_fr,ingredients_text,nova_group,categories_tags,image_front_small_url";
+  const j=await(await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=15&lc=fr&cc=fr&fields=${f}`)).json();
+  const L=(j.products||[]).filter(p=>p.code&&(p.product_name_fr||p.product_name));
+  if(!L.length){$("#nres").innerHTML=`<p class="mute small" style="padding:8px 0">Aucun produit trouvé. Essaie un autre mot.</p>`;return}
+  const order={good:0,mod:1,unk:2,bad:3};
+  const R2=L.map(p=>({p,a:analyse(p)})).sort((x,y)=>order[x.a.v]-order[y.a.v]);
+  $("#nres").innerHTML=`<p class="small mute" style="padding:4px 0 2px">Les meilleurs choix en premier. Touche un produit pour le détail.</p>`+R2.map(({p,a})=>`<div class="li" data-c="${esc(p.code)}" role="button">${p.image_front_small_url?`<img src="${esc(p.image_front_small_url)}" alt="" loading="lazy">`:'<span class="dot '+a.v+'"></span>'}<div class="grow"><b>${esc(p.product_name_fr||p.product_name)}</b><small>${esc(p.brands||"")}${p.quantity?" · "+esc(p.quantity):""}</small></div><span class="badge ${a.v==="good"?"g":a.v==="mod"?"a":a.v==="bad"?"r":"n"}">${LAB[a.v]}</span></div>`).join("")}
+ catch(err){$("#nres").innerHTML=`<p class="mute small" style="padding:8px 0">La recherche n'a pas répondu. Réessaie dans un instant.</p>`}};
+$("#nres").onclick=e=>{const h=e.target.closest("[data-c]");if(h)lookup(h.dataset.c)};
 const show=()=>setTimeout(()=>$("#result").scrollIntoView({behavior:"smooth",block:"start"}),60);
 async function lookup(code){
  if($("#v-scan").hidden)go("scan");
@@ -779,7 +818,13 @@ function go(v){$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==
  if(v!=="scan"&&scanning)closeCam();if(v==="jour"){cur=new Date();renderDay()}if(v==="menus")renderMenus();if(v==="suivi"){renderLabs();renderWeek();renderGrid()}window.scrollTo(0,0)}
 $("nav").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)go(b.dataset.v)};
 function renderAll(){renderDay();renderMenus();renderM();renderHist();renderLabs();renderWeek();renderGrid();$("#name").value=S.name||"";$("#l-date").value=iso(new Date())}
+if(!S.onb&&(Object.keys(S.days).length||S.name||(S.labs||[]).length)){S.onb=1;save()}
 renderAll();
+if(!S.onb){sheet(`<div class="welcome"><div class="big"><img src="icon-180.png" alt=""></div><h2>Bienvenue dans Cœur léger</h2><p>L'appli pour faire baisser ton cholestérol en mangeant bien, sans te priver.</p><ul><li><b>Aujourd'hui</b> : coche tes 8 habitudes, 6 suffisent pour tenir ta journée.</li><li><b>Menus</b> : midi et soir de la semaine, avec la liste de courses.</li><li><b>Scanner</b> : vise un code-barres pour savoir si un produit est bon pour toi.</li><li><b>Suivi</b> : la courbe de ton LDL à chaque prise de sang.</li></ul><label class="small mute">Ton prénom<input type="text" id="wname" placeholder="Prénom" style="margin-top:4px"></label><button class="btn wide" id="wgo" style="margin-top:12px">C'est parti</button></div>`);
+ $("#sheetx").hidden=true;
+ $("#wgo").onclick=()=>{const n=$("#wname").value.trim();if(n){S.name=n.slice(0,30);$("#name").value=S.name}S.onb=1;save();closeSheet();$("#sheetx").hidden=false;renderDay();
+  if(!LS().length)setTimeout(()=>toast("Ajoute tes prises de sang dans Suivi"),500)}}
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("#v-jour").hidden){cur=new Date();renderDay()}});
 }
 </script>
